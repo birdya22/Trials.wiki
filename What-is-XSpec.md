@@ -3,3 +3,6 @@ XSpec is a unit test and [behaviour-driven development](https://en.wikipedia.org
 XSpec consists of a syntax for describing the behaviour of XSLT, XQuery, Schematron or XProc code, and a syntax for describing the expected outcome those descriptions.
 
 XSpec is Java based and can be run using Ant, XML Calabash, Oxygen or command scripts on Windows, Linux and Mac.
+
+# What is BDD?
+...
