@@ -4,5 +4,5 @@ XSpec consists of a syntax for describing the behaviour of XSLT, XQuery, Schemat
 
 XSpec is Java based and can be run using Ant, XML Calabash, Oxygen or command scripts on Windows, Linux and Mac.
 
-# What is BDD?
+## What is BDD?
 ...
