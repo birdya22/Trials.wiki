@@ -1,3 +1,22 @@
+## General
+Testing with XSpec has 3 components, which are:
+- the type of code to be tested (XSLT, XQuery, Schematron, XProc)
+- the processor used to execute the test code (Saxon, BaseX, SchXslt2, XQS, XML Calabash3)
+- the environment the test is run in (Command scripts, Ant, XML Calabash3) 
+
+The allowed combinations are shown in the following table:
+
+| Test       | Processor     | Cmd Script | Ant | XML Calabash3 |
+| -----      | ----          | ---------- | --- | --------------|
+| XLST       | Saxon         | Yes        | Yes | Yes           |
+| XQuery     | Saxon         | Yes        | Yes | Yes           |
+| XQuery     | BaseX         | No         | No  | Yes           |
+| Schematron | SchXslt2      | Yes        | Yes | ???           |
+| Schematron | XQS           | Yes        | Yes | Yes           |
+|XProc       | XML Calabash3 | Yes        | Yes | Yes           |
+
+
+
 ## Operating Environment
 XSpec requires an environment in which to run tests. The following are supported, and the basic requirements for each are listed: 
 - Using Oxygen - ??? 
@@ -19,14 +38,6 @@ XSpec supports testing XSLT, XQuery, Schematron and XProc with the following pro
   - with XQS (version 1.1.5 is installed with XSpec) (this also requires BaseX to be installed)
 - XProc with XML Calabash 3
 
-| Test       | With          | Cmd Script | Ant | XML Calabash3 |
-| -----      | ----          | ---------- | --- | --------------|
-| XLST       | Saxon         | Yes        | Yes | Yes           |
-| XQuery     | Saxon         | Yes        | Yes | Yes           |
-| XQuery     | BaseX         | No         | No  | Yes           |
-| Schematron | SchXslt2      | Yes        | Yes | ???           |
-| Schematron | XQS           | Yes        | Yes | Yes           |
-|XProc       | XML Calabash3 | Yes        | Yes | Yes           |
  
 
 
