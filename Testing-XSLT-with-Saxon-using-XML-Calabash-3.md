@@ -33,7 +33,8 @@ where:
 
 Output:
 
-```batch
+
+```yaml
 XSpec v3.3.1
 Checking for deprecated Saxon versions: Passed
 Testing with SAXON HE 12.9
@@ -51,6 +52,7 @@ Strings should be escaped and status attributes should be added
       FAILED
 passed: 5 / pending: 0 / failed: 1 / total: 6
 ```
+
 
 The HTML report file is created in the location specified by --output:result.
 
