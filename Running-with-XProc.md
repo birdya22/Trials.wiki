@@ -1,6 +1,6 @@
 ## Contents
 - [Introduction](Running-with-XProc#Introduction)
-- [XProc Ports and Options](Running-with-XProc#XProc-Ports-and-Options)
+- [XSpec XProc Ports and Options](Running-with-XProc#XSpec-XProc-Ports-and-Options)
 
 ## Introduction
 
@@ -12,8 +12,17 @@ The following XProc pipelines are used for the different XSpec tests:
 
 ## Configuration
 
+## XML Calabash 3 Options
+XML Calabash 3 run options can be used to specify configuration options that are used when running XSpec tests. The main ones of interest for XSpec users are:
 
-## XProc Ports and Options
+| Name | Description |
+| ---- | ----------- |
+| --configuration | Identifies a configuration file which can include Saxon settings. |
+| --line-numbering | Preserves line numbers in parsed documents, which may mean that line numbers appear in XSpec results if it is set. |
+| --catalog | Identifies a XML catalog file. |
+
+
+## XSpec XProc Ports and Options
 The XProc ports are listed below:
 | Type | Name | Description |
 | ---- | ---- | ----------- |
@@ -31,3 +40,6 @@ The XProc options for XSpec are listed below.
 | force-focus | The value `#none` (case sensitive) removes focus from all the scenarios. Optional. |
 | html-report-theme | Color palette for HTML report, such as `blackwhite` (black on white), `whiteblack` (white on black), or classic (earlier green/pink design). Defaults to `blackwhite`. |
 | junit-enabled | Whether to output a JUnit report. Values are 'true' and 'false'. Defaults to 'false'. The report is output on the `junit` port |
+
+## Footnotes
+1. Either the XSpec option `xspec-home` or the XML Calabash `catalog` option must be provided. `xspec-home` has precedence over `catalog`.
