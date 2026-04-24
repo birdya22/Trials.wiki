@@ -1,6 +1,6 @@
 ...
 
-New version of the output details
+New version of the output details (**can be used for Installation on Mac and Linux as well**)
 
 ```
 Usage: xspec [-t|-q|-s|-p|-c|-j|-catalog file|-e|-h] file
