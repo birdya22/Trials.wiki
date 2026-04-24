@@ -20,9 +20,9 @@ The allowed combinations are shown in the following table:
 XSpec requires a Java Runtime Environment with a minimum version of 17. 
 
 ## Saxon
-XSpec requires the Saxon processor running on Java, unless using XML Calabash3 as it includes Saxon.
+XSpec requires the Saxon processor running on Java. Note: if running tests with XML Calabash 3 there is a version of Saxon included within the package and it doesn't need to be installed separately.
 
-XSpec uses Saxon internally so it is used for cases where Saxon is not the processor of choice.
+XSpec uses Saxon internally, so it is used for cases where Saxon is not the processor of choice.
 
 Saxon can be downloaded from:
 
@@ -35,10 +35,10 @@ Saxon 11 is being actively maintained, but the vendor recommends version 12 as "
 
  
 ## Ant
-XSpec requires the Ant processor if launching tests with Ant.
+[Ant](https://ant.apache.org/bindownload.cgi) is required if launching tests with Ant.
 
 ## XML Calabash 3
-XSpec requires XML Calabash3 when testing XProc, but also if tests are launched with XML Calabash 3.
+XSpec requires XML Calabash 3 when testing XProc, but it can also be used to run tests for XSLT, XQuery and Schematron.
 
 From the [XML Calabash 3 release page](https://codeberg.org/xmlcalabash/xmlcalabash3/releases), find the latest release, download its xmlcalabash-3.y.z.zip file for that 3.y.z release, and unzip it to a local path (e.g., /tmp/xmlcalabash3 for Linux/macOS or C:\xmlcalabash3 for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work).
 
@@ -52,8 +52,8 @@ There are no additional requirements.
 There are no additional requirements.
 
 ## XQuery with BaseX Processor
-This is only supported when launching with XML Calabash 3 and requires the XML Calabash BaseX extension.
-  - Download the same version of basex-3.y.z.zip as XML Calabash 3 and unzip it
+This is only supported when launching with XML Calabash 3 and requires the XML Calabash 3 BaseX extension.
+  - Download the same version of [basex-3.y.z.zip](https://codeberg.org/xmlcalabash/xmlcalabash3/releases) as XML Calabash 3 and unzip it
   - From the extra directory of this archive, copy the individual *.jar files directly into the corresponding extra subdirectory of your XML Calabash 3 installation
 
 ## Schematron with SchXSlt2 Processor
@@ -63,8 +63,8 @@ There are no additional requirements as the SchXslt2 processor is part of the XS
 The XQS processor is part of the XSpec package.
 
 - (XSpec v3.3 or later) XProc 3:
-  - Download the same version of basex-3.y.z.zip as XML Calabash 3 and unzip it
-  - From the extra directory of this archive, copy the individual *.jar files directly into the corresponding extra subdirectory of your XML Calabash 3 installation
+  - This requires the XML Calabash 3 BaseX extension
+  - Follow the instructions in [XQuery with BaseX Processor above](Requirements#XQuery-with-BaseX-Processor) to install it
 - (XSpec v3.4 or later) xspec.bat or xspec.sh script: 
   - Install [BaseX](https://basex.org/) locally.
   - Set the BASEX_JAR environment variable to the path to your installed BaseX.jar file before you run the script.
