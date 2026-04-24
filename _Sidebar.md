@@ -13,6 +13,8 @@
 - [Special Names](Special-Names)
 
 ## Running Scenarios
+- [Running with Ant](Running-with-Ant)
+
 ### XSLT
 - [Saxon and Command Scripts](Testing-XSLT-with-Saxon-using-Command-Scripts)
 - [Saxon and Ant](Testing-XSLT-with-Saxon-using-Ant)
