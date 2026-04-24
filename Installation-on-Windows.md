@@ -2,7 +2,7 @@
 
 New version of the output details
 
-```yaml
+```
 Usage: xspec [-t|-q|-s|-p|-c|-j|-catalog file|-e|-h] file
 
   file           the XSpec document
