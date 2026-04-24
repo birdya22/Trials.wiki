@@ -1,5 +1,32 @@
 ...
 
+_**NEW**_: section on XProc tests
+
+## Running XProc tests on Ant
+To run [XSpec tests for XProc](Getting-Started-with-Xspec-for-Testing-XProc) on Ant, specify `test.type=p` in addition to the test name and XML Calabash 3 location.
+
+For example, to run the XSpec test for the XProc file available in the tutorial directory, go to the directory where build.xml is located and run:
+
+Linux/macOS
+
+```
+ant -lib /path/to/xmlcalabash-app-3.x.y.z.jar \
+    -Dxspec.xmlcalabash.classpath=/path/to/xmlcalabash-app-3.x.y.z.jar \
+    -Dxspec.xml=tutorial/xproc/xproc-testing-demo.xspec \
+    -Dtest.type=p
+```
+
+Windows
+
+```
+ant -lib C:\path\to\xmlcalabash-app-3.x.y.z.jar ^
+    -Dxspec.xmlcalabash.classpath=C:\path\to\xmlcalabash-app-3.x.y.z.jar ^
+    -Dxspec.xml=tutorial\xproc\xproc-testing-demo.xspec ^
+    -Dtest.type=p
+```
+
+...
+
 _**NOTE**_: new Ant property
 
 | Name | Description |
