@@ -7,6 +7,10 @@
 
 ## Getting Started
 
+## Writing Scenarios
+- [Writing Scenarios](Writing-Scenarios)
+- [Nesting Scenarios](Nesting-Scenarios)
+
 ## Running Scenarios
 ### XSLT
 - [Saxon and Command Scripts](Testing-XSLT-with-Saxon-using-Command-Scripts)
