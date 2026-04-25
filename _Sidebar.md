@@ -17,6 +17,7 @@
 
 ## Advanced Usage
 - [XML Catalog Support](XML-Catalog-Support)
+- [Environment Variables](Environment-Variables)
 
 ### XSLT
 - [Saxon and Command Scripts](Testing-XSLT-with-Saxon-using-Command-Scripts)
