@@ -20,6 +20,8 @@
 - [Environment Variables](Environment-Variables)
 - [External Transformation](External-Transformation)
 
+## Schematron
+- [Getting Started with XSpec and Schematron](Getting-Started-with-XSpec-and-Schematron)
 
 ### My Example Set
 - [My Example Set](My-Example-Set)
