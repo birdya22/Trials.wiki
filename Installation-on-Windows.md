@@ -1,6 +1,49 @@
+## Installation
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest master branch, or alternatively clone the master branch of XSpec from GitHub:
+
+```
+git clone https://github.com/xspec/xspec.git
+```
+
+For this installation XSpec is assumed to be extracted or cloned to C:\xspec.
+
+2. Open a command prompt and set up the Saxon environment variable. You can either set SAXON_CP to the full classpath containing the jar file:
+
+If not testing XProc using the Saxon jar file:
+```
+set SAXON_CP=C:\saxon\saxon-he-12.8.jar
+```
+If testing XProc use the XML Calabash 3 jar file:
+```
+set SAXON_CP=C:\xmlcalabash\xmlcalabash-app-3.0.45.jar
+```
+
+or, alternatively, set SAXON_HOME to the location of the Saxon jar file:
+
+```
+set SAXON_HOME=C:\saxon
+```
+
+Do not use quotation marks around the path in either variable, even if the directory path includes spaces, such as C:\Program Files\Saxon\.
+
+You can check that the environment variable is set with:
+
+```
+set SAXON_
+```
+
+```
+C:\>set SAXON_
+SAXON_CP=C:\saxon\saxon-he-12.8.jar
+```
+
+SAXON_CP has precedence over SAXON_HOME.
+
+If you want to make the change permanent, set the environment variable in System Control Panel (or [setx command](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/setx)).
+
 ...
 
-New version of the output details (**can be used for Installation on Mac and Linux as well**)
+_**New **_version of the output details (**can be used for Installation on Mac and Linux as well**)
 
 ```
 Usage: xspec [-t|-q|-s|-p|-c|-j|-catalog file|-e|-h] file
