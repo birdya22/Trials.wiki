@@ -25,6 +25,7 @@
 
 ## XProc
 - [Getting Started with XSpec for Testing XProc](Getting-Started-with-XSpec-for-Testing-XProc)
+- [Writing Scenarios for XProc](Writing-Scenarios-for-XProc)
 
 ### My Example Set
 - [My Example Set](My-Example-Set)
