@@ -23,5 +23,8 @@
 ## Schematron
 - [Getting Started with XSpec and Schematron](Getting-Started-with-XSpec-and-Schematron)
 
+## XProc
+- [Getting Started with XSpec for Testing XProc](Getting-Started-with-XSpec-for-Testing-XProc)
+
 ### My Example Set
 - [My Example Set](My-Example-Set)
