@@ -1,5 +1,6 @@
 XSpec can use [OASIS XML Catalog](https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=entity) to map references to resources to known resources. The reasons for using XML Catalog in XSpec are generally the same as the reasons for using an XML Catalog in other environments. In XSpec specifically, if a system under test or a test scenario relies on files that are retrieved over a network, an XML Catalog that points to local copies of the resources may: reduce the execution time of tests, allow tests to run when network resources are not available, and isolate tests from being affected by changes to the external resources.
 
+The examples use files that are available in the `test/catalog` folder in this GitHub repository.
 
 - [Prerequisites](#Prerequisites)
 - [Running Tests with Ant](#Running-Tests-with-Ant)
@@ -104,9 +105,9 @@ export SAXON_CP=/path/to/saxon-he-12.9.jar:/path/to/xml-resolver-1.2.jar
 Note that the SAXON_CP delimiter is platform-dependent: ; (Windows) and : (Linux/macOS).
 
 ### SAXON_HOME
-If you have installed XSpec by setting the SAXON_HOME environment variable, the XML Resolver jar should be named `xml-resolver-1.2.jar` and placed in the same folder as the Saxon jar.
+If you have installed XSpec by setting the SAXON_HOME environment variable, the XML Resolver jar should be placed in the same folder as the Saxon jar.
 
-Specifying XML Catalog files for xspec.bat and xspec.sh
+### Specifying XML Catalog files for xspec.bat and xspec.sh
 There are two ways to provide XSpec with the location of the XML Catalog files: a command line parameter `-catalog` or an environment variable `XML_CATALOG`.
 
 ### -catalog
