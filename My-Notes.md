@@ -11,7 +11,7 @@ This is done by specifying the name of the XML Calabash 3 configuration file in 
 
 ??? Can you use `.xmlcalabash3` file?
 
-##NOTE## You cannot specify Saxon options in the XML Calabash 3 configuration file.
+**NOTE:** You cannot specify Saxon options in the XML Calabash 3 configuration file.
 
 ## Using Ant
 
@@ -19,9 +19,9 @@ This is done by specifying the name of the XML Calabash 3 configuration file in 
 This is done the same way as for other testing scenarios by specifying the options in the `saxon.custom.options` property.
 
 ### Setting XML Calabash 3 options
-This is done by specifying the name of the XML Calabash 3 configuration file in the `xspec.xmlcalabash.config` property.
+This is done by specifying the absolute URI of the XML Calabash 3 configuration file in the `xspec.xmlcalabash.config` property. The value must be an absolute URI of the file, using forward slashes '/'.
 
-##NOTE## You cannot specify Saxon options in the XML calabash 3 configuration file.
+**NOTE:** You cannot specify Saxon options in the XML calabash 3 configuration file.
 
 ## Using XML Calabash 3
 
