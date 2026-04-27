@@ -32,6 +32,7 @@ _**NOTE**_: new Ant property
 | Name | Description |
 | ---- | ----------- |
 | xspec.xmlcalabash.classpath | (**New in v4**) Location of XML Calabash 3 installation's `xmlcalabash-app-3.0.x.jar` file. Required when running a test for XProc. |
+| xspec.xmlcalabash.config | (##New in v4.0##) XML Calabash 3 configuration file used when testing XProc. Note: The configuration file cannot contain any Saxon options - specify these using the `saxon.custom.options` property. |
 | xspec.schxslt2.transpiler |(**New in v4**) File path of the SchXslt2 `transpile.xsl` file when using a version of SchXslt2 not installed with XSpec. **Optional**. |
 | xspec.junit.enabled | Value `true` to enable a JUnit report. **Optional**: the default value is `false`. |
 | xspec.result.junit | File path of the JUnit report XML. **Optional**: the default value is [XSpec test file name without suffix]-junit.xml file in the directory specified by xspec.dir property. |
