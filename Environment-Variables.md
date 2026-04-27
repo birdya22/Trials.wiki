@@ -6,7 +6,8 @@ _**NEW**_: add
 
 | Environment Variable | Description |
 | -------------------- | ----------- |
-| SCHXSLT2_TRANSPILER<sup>[2](#footnote2)</sup> | (**New in v4**) Location of the SchXslt2 `transpile.xsl` stylesheet to use instead of the one packaged with XSpec. |
+| XMLCALABASH_CONFIG | (##New in v4.0##) XML Calabash 3 configuration file used when testing XProc. Note: The configuration file cannot contain any Saxon options - specify these using the `SAXON_CUSTOM_OPTIONS` environment variable. |
+| SCHXSLT2_TRANSPILER<sup>[2](#footnote2)</sup> | (**New in v4.0**) Location of the SchXslt2 `transpile.xsl` stylesheet to use instead of the one packaged with XSpec. |
 
 _**NEW**_: updated with link to footnote 2
 
