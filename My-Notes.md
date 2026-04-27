@@ -1,0 +1,30 @@
+## Setting Configuration Options
+When testing XProc, configuration options are specified differently depending on how tests are run.
+
+## Using `xspec.bat` or `xspec.sh`
+
+### Setting Saxon options
+This is done the same way as for other testing scenarios by specifying the options in the `SAXON_CUSTOM_OPTIONS` environment variable.
+ 
+### Setting XML Calabash 3 options
+This is done by specifying the name of the XML Calabash 3 configuration file in the `XMLCALABASH_CONFIG` environment variable.
+
+??? Can you use `.xmlcalabash3` file?
+
+##NOTE## You cannot specify Saxon options in the XML Calabash 3 configuration file.
+
+## Using Ant
+
+### Setting Saxon options
+This is done the same way as for other testing scenarios by specifying the options in the `saxon.custom.options` property.
+
+### Setting XML Calabash 3 options
+This is done by specifying the name of the XML Calabash 3 configuration file in the `xspec.xmlcalabash.config` property.
+
+##NOTE## You cannot specify Saxon options in the XML calabash 3 configuration file.
+
+## Using XML Calabash 3
+
+### Setting Saxon options and Setting XML Calabash 3 options
+This is done by specifying the options in the XML Calabash 3 configuration file.
+
