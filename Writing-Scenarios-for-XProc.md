@@ -52,6 +52,7 @@ To supply multiple documents using `x:input` you can:
 - have more than 1 `p:document` child element
 - embedded a sequence of multiple nodes
 - use a `@select` that evaluates to a sequence of multiple nodes
+
 **_NOTE:_** these cannot be combined.
 
 ## x:option
