@@ -39,8 +39,24 @@ Input port values are supplied using the `x:input` element and options are suppl
 ```
 
 ## x:input
+The `x:input` element is used to define a document for an input port on the step being called.
+It must specify the port name in the `@port` attribute.
+The `@as` attribute can be set to define the type of document in the `x:input` element.
+The document can be specified in a number of ways:
+- with the `@href` attribute
+- with embedded content
+- with a child `p:document` element
+
+
 
 ## x:option
+The `x:option` element is used to define a value for an option on the step being called.
+
+## p:document
+The `p:document` element is the XProc `p:document` element. It is not in the XSpec namespace.
+The element is executed by the XProc processor, not by XSPec, which offers the following functionality:
+- documents loaded via the `@href` attribute have properties defined by the XProc processor, in particular the `content-type`. the XProc processor generally determines the `content-type` based on the file extension e.g. `stylesheet.xsl` would have a `content-type` of `application/xslt+xml` but if the same document was passed to the XProc processor using `x:input href="stylesheet.xsl` the the XProc processor receives the document data and the `content-type` would be `application/xml`.
+- line numbering can be turned on or off for the document e.g. if line numbering is turned off by the configuration file it can be turned on for the document, which could be beneficial if validating the document in the XProc step as line and column numbers are likely to be available if any errors occur 
 
 ## x:expect
 
