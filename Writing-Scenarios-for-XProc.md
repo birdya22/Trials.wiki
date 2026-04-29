@@ -56,7 +56,15 @@ The `x:option` element is used to define a value for an option on the step being
 The `p:document` element is the XProc `p:document` element. It is not in the XSpec namespace.
 The element is executed by the XProc processor, not by XSPec, which offers the following functionality:
 - documents loaded via the `@href` attribute have properties defined by the XProc processor, in particular the `content-type`. the XProc processor generally determines the `content-type` based on the file extension e.g. `stylesheet.xsl` would have a `content-type` of `application/xslt+xml` but if the same document was passed to the XProc processor using `x:input href="stylesheet.xsl` the the XProc processor receives the document data and the `content-type` would be `application/xml`.
-- line numbering can be turned on or off for the document e.g. if line numbering is turned off by the configuration file it can be turned on for the document, which could be beneficial if validating the document in the XProc step as line and column numbers are likely to be available if any errors occur 
+- line numbering can be turned on or off for the document e.g. if line numbering is turned off by the configuration file it can be turned on for the document, which could be beneficial if validating the document in the XProc step as line and column numbers are likely to be available if any errors occur.
+- XProc variables, defined in the XProc pipeline file can be used, but XSpec variables, such as `$x:xspec-uri` cannot be used.
+
+### Setting `line-numbering`
+Line numbering is set using the `@parameters` attribute as a `map{}`. The map value can be using a namespace prefix or a expanded QName as shown below:
+```
+<p:document href="stylesheet.xsl" parameters="map{'cx:line-numbering':true()}" />
+<p:document href="stylesheet.xsl" parameters="map{'Q{http://xmlcalabash.com/ns/extensions}line-numbering':true()}" />
+```
 
 ## x:expect
 
