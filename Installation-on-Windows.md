@@ -9,7 +9,7 @@ For this installation XSpec is assumed to be extracted or cloned to C:\xspec.
 
 2. Open a command prompt and set up the Saxon environment variable. You can either set SAXON_CP to the full classpath containing the jar file:
 
-If not testing XProc using the Saxon jar file:
+If testing XSLT, XQuery or Schematron use the Saxon jar file:
 ```
 set SAXON_CP=C:\saxon\saxon-he-12.8.jar
 ```
@@ -18,7 +18,7 @@ If testing XProc use the XML Calabash 3 jar file:
 set SAXON_CP=C:\xmlcalabash\xmlcalabash-app-3.0.45.jar
 ```
 
-or, alternatively, set SAXON_HOME to the location of the Saxon jar file:
+or, alternatively, if testing XSLT, XQuery or Schematron, set SAXON_HOME to the directory which contains the Saxon jar file:
 
 ```
 set SAXON_HOME=C:\saxon
@@ -34,7 +34,7 @@ set SAXON_
 
 ```
 C:\>set SAXON_
-SAXON_CP=C:\saxon\saxon-he-12.8.jar
+SAXON_CP=C:\saxon\saxon-he-12.9.jar
 ```
 
 SAXON_CP has precedence over SAXON_HOME.
