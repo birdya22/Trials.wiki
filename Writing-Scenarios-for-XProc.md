@@ -39,16 +39,20 @@ Input port values are supplied using the `x:input` element and options are suppl
 ```
 
 ## x:input
-The `x:input` element is used to define a document for an input port on the step being called.
+The `x:input` element is used to define documents for an input port on the step being called.
 It must specify the port name in the `@port` attribute.
-The `@as` attribute can be set to define the type of document in the `x:input` element.
-The document can be specified in a number of ways:
+The `@as` attribute can be set to define the type of documents in the `x:input` element.
+The documents can be specified in a number of ways:
 - with the `@href` attribute
 - with the `@select` attribute
 - with embedded content
-- with a child `p:document` element
+- with child `p:document` elements
 
-
+To supply multiple documents using `x:input` you can:
+- have more than 1 `p:document` child element
+- embedded a sequence of multiple nodes
+- use a `@select` that evaluates to a sequence of multiple nodes
+**_NOTE:_** these cannot be combined.
 
 ## x:option
 The `x:option` element is used to define a value for an option on the step being called.
