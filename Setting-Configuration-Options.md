@@ -1,5 +1,7 @@
 ## Setting Configuration Options
-When testing XProc, configuration options are specified differently depending on how tests are run.
+When testing XProc, how configuration options are specified for Saxon and XML Calabash 3 depends on how tests are run.
+
+Details of the XML Calabash 3 configuration options are in the [User Guide](https://docs.xmlcalabash.com/userguide/current/running.html#cli-configuration).
 
 ## Running with `xspec.bat` or `xspec.sh`
 
@@ -9,7 +11,7 @@ This is done the same way as for other testing scenarios by specifying the optio
 ### Setting XML Calabash 3 options
 This is done by specifying the name of the XML Calabash 3 configuration file in the `XMLCALABASH_CONFIG` environment variable.
 
-**NOTE:** You cannot specify Saxon options in the XML Calabash 3 configuration file.
+**NOTE:** You must not specify Saxon options in the XML Calabash 3 configuration file. If you do, error `cxerr:XI0048` will be produced. 
 
 ## Running with Ant
 
@@ -19,10 +21,10 @@ This is done the same way as for other testing scenarios by specifying the optio
 ### Setting XML Calabash 3 options
 This is done by specifying the absolute URI of the XML Calabash 3 configuration file in the `xspec.xmlcalabash.config` property. The value must be an absolute URI, using forward slashes '/' e.g. `file:///C:/xmlcalabash/xmlcalabash3.xml`.
 
-**NOTE:** You cannot specify Saxon options in the XML calabash 3 configuration file.
+**NOTE:** You must not specify Saxon options in the XML Calabash 3 configuration file. If you do, error `cxerr:XI0048` will be produced. 
 
 ## Running with XML Calabash 3
 
 ### Setting Saxon and XML Calabash 3 options
-This is done by specifying the options in the XML Calabash 3 configuration file. See the [XML Calabash 3 User Guide](https://docs.xmlcalabash.com/userguide/current/running.html#cli-configuration) for details.
+This is done by specifying the options in the XML Calabash 3 configuration file.
 
