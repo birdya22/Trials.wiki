@@ -75,6 +75,20 @@ Line numbering is set using the `@parameters` attribute as a `map{}`. The map va
 ## x:expect
 
 ## x:helper
+`x:helper` allows you to integrate your own test helper modules into the test runner. For example, you can write one or more x:helper lines like this
+
+```
+<x:description ...>
+  <x:helper xproc="helper.xpl" />
+  ...
+```
+
+and then the public steps or the static options, in a library, can be used in XSpec.
+The test helper steps and static options are only available within the `x:expect` elements.
+
+
+
+XProc ignores `x:helper` with any attributes which are not `@xproc`.
 
 ## x:import
 Scenarios can be imported from a separate file. This allows more flexibility for organizing your test cases. To import scenarios from another file use the `x:import` element and specify the XSpec file to import using the @href attribute:
