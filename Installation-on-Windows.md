@@ -11,7 +11,7 @@ For this installation XSpec is assumed to be extracted or cloned to C:\xspec.
 
 If testing XSLT, XQuery or Schematron use the Saxon jar file:
 ```
-set SAXON_CP=C:\saxon\saxon-he-12.8.jar
+set SAXON_CP=C:\saxon\saxon-he-12.9.jar
 ```
 If testing XProc use the XML Calabash 3 jar file:
 ```
