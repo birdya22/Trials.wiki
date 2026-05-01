@@ -21,6 +21,7 @@ XSpec requires a Java Runtime Environment with a minimum version of 17.
 
 ## Saxon
 XSpec requires the Saxon processor running on Java.
+
 **Note**: if running tests with XML Calabash 3 there is a version of Saxon included within the package and Saxon doesn't need to be installed separately.
 
 XSpec uses Saxon internally, so it is used for cases where Saxon is not the processor of choice.
