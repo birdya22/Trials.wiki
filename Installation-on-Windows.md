@@ -1,26 +1,30 @@
-## Installation
+_**NOTE:**_ New Installation text for points 1 and 2. The first line should be removed 'For this installation ...'. I can't get the indentation the same.
+
 1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest master branch, or alternatively clone the master branch of XSpec from GitHub:
 
 ```
-git clone https://github.com/xspec/xspec.git
+    git clone https://github.com/xspec/xspec.git
 ```
 
-For this installation XSpec is assumed to be extracted or cloned to C:\xspec.
+For this installation XSpec is assumed to be extracted or cloned to `C:\xspec`.
 
 2. Open a command prompt and set up the Saxon environment variable. You can either set SAXON_CP to the full classpath containing the jar file:
 
 If testing XSLT, XQuery or Schematron use the Saxon jar file:
-```
+
+```batch
 set SAXON_CP=C:\saxon\saxon-he-12.9.jar
 ```
+
 If testing XProc use the XML Calabash 3 jar file:
-```
+
+```batch
 set SAXON_CP=C:\xmlcalabash\xmlcalabash-app-3.0.45.jar
 ```
 
 or, alternatively, if testing XSLT, XQuery or Schematron, set SAXON_HOME to the directory which contains the Saxon jar file:
 
-```
+```batch
 set SAXON_HOME=C:\saxon
 ```
 
@@ -28,7 +32,7 @@ Do not use quotation marks around the path in either variable, even if the direc
 
 You can check that the environment variable is set with:
 
-```
+```batch
 set SAXON_
 ```
 
