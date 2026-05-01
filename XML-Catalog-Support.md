@@ -1,3 +1,5 @@
+_**NOTE:**_ Replacement page
+
 XSpec can use [OASIS XML Catalog](https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=entity) to map references to resources to known resources. The reasons for using XML Catalog in XSpec are generally the same as the reasons for using an XML Catalog in other environments. In XSpec specifically, if a system under test or a test scenario relies on files that are retrieved over a network, an XML Catalog that points to local copies of the resources may: reduce the execution time of tests, allow tests to run when network resources are not available, and isolate tests from being affected by changes to the external resources.
 
 The examples use files that are available in the `test/catalog` folder in this GitHub repository.
@@ -64,7 +66,7 @@ There is no need to specify a XML resolver jar as it is included in the XML Cala
 ### Specify XML Catalog files for XML Calabash 3
 The location of the XML catalog can be provided using the XML Calabash 3 `--catalog` option. Each catalog file has to be specified in a separate `--catalog` option. An alternative is to define the catalog files in the XML Calabash 3 configuration file.
 
-By default, XML Calabash 3 will pick up the default catalog file in the directory XSpec is run from. By default this is `catalog.xml`.
+NOTE: XML Calabash 3 will pick up the default catalog file in the directory XSpec is run from. By default this is `catalog.xml`.
 
 ### XML Calabash 3 Example
 
@@ -82,7 +84,12 @@ java -jar C:\path\to\xmlcalabash-app-3.x.y.jar ^
 Linux/macOS:
 
 ```
-TBS
+java -jar /path/to/xmlcalabash-app-3.x.y.jar \
+     --catalog:test/catalog/01/catalog-public.xml \
+     --catalog:test/catalog/01/catalog-rewriteURI.xml \
+     --input:source=test/catalog/catalog-01_xproc.xspec \
+     --output:result=test/catalog/xspec/catalog-01_xproc-result.html \
+     src/xproc3/xproc-testing/run-xproc.xpl
 ```
 
 ## Running Tests with xspec.bat and xspec.sh
@@ -145,24 +152,3 @@ Linux/macOS:
 export XML_CATALOG="test/catalog/01/catalog-public.xml;test/catalog/01/catalog-rewriteURI.xml"
 bin/xspec.sh test/catalog/catalog-01_stylesheet.xspec
 ```
-
-
-# OLD STRUCTURE - TO BE REMOVED
-## Examples
-- Using XML Catalog with xspec.bat and xspec.sh
-  - Specifying XML Resolver jar for xspec.bat and xspec.sh
-    - SAXON_CP
-    - SAXON_HOME
-  - Specifying XML Catalog files for xspec.bat and xspec.sh
-    - -catalog
-    - XML_CATALOG
-- Using XML Catalog with Ant
-  - Specifying XML Resolver for Ant
-  - Specifying XML Catalog files for Ant
-- Using XML Catalog with XML Calabash 3
-  - Specifying XML resolver for XML Calabash 3
-  - Specify XML Catalog files for XML Calabash 3
-
-...
-
-
