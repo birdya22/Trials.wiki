@@ -1,3 +1,5 @@
+_**NOTE:**_ Suggested replacement page
+
 # General
 Testing with XSpec has 3 parts, which are:
 - the type of code to be tested (XSLT, XQuery, Schematron, XProc)
