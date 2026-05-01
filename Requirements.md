@@ -79,9 +79,9 @@ There are no additional requirements.
 
 # XSpec internal testing
 XSpec is tested with:
-- [Java](https://adoptium.net/en-GB/temurin/releases) 17 and 21, using the Eclipse Temurin distributions of OpenJDK.
-- [Saxon](https://www.saxonica.com/download/java.xml) 11 and 12. Only Saxon 12 is recommended, however.
-- [XML Calabash 3](https://codeberg.org/xmlcalabash/xmlcalabash3) 3.0.44 and the BaseX extension
+- [Java](https://adoptium.net/en-GB/temurin/releases) 17 and 21, using the Eclipse Temurin distributions of OpenJDK
+- [Saxon](https://www.saxonica.com/download/java.xml) 11 and 12. Only Saxon 12 is recommended, however
+- [XML Calabash 3](https://codeberg.org/xmlcalabash/xmlcalabash3) 3.0.45 and the BaseX extension
 - [BaseX](https://basex.org/) 12.2
 - [SchXslt2](https://codeberg.org/SchXslt/schxslt2) 1.10.3
 - [XQS](https://github.com/AndrewSales/XQS) 1.1.5
