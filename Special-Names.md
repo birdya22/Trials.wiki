@@ -2,7 +2,7 @@
 
 _**NOTE**_: addition to $x:result
 
-For more information about the content when testing XProc see [Writing Scenarios for XProc](https://github.com/xspec/xspec/wiki/Writing-Scenarios-for-XProc#xexpect).
+For more information about the content when testing XProc see [Writing Scenarios for XProc](Writing-Scenarios-for-XProc#xexpect).
 
 
 _**NOTE**_: added $x:document-properties, to come after $x:result.
