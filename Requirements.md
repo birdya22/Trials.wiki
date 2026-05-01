@@ -11,7 +11,7 @@ The allowed combinations are shown in the following table:
 | XLST       | Saxon         | Yes        | Yes | Yes            |
 | XQuery     | Saxon         | Yes        | Yes | Yes            |
 | XQuery     | BaseX         | No         | No  | Yes            |
-| Schematron | SchXslt2      | Yes        | Yes | ???            |
+| Schematron | SchXslt2      | Yes        | Yes | No             |
 | Schematron | XQS           | Yes        | Yes | Yes            |
 | XProc      | XML Calabash3 | Yes        | Yes | Yes            |
 
@@ -20,7 +20,8 @@ The allowed combinations are shown in the following table:
 XSpec requires a Java Runtime Environment with a minimum version of 17. 
 
 ## Saxon
-XSpec requires the Saxon processor running on Java. Note: if running tests with XML Calabash 3 there is a version of Saxon included within the package and it doesn't need to be installed separately.
+XSpec requires the Saxon processor running on Java.
+**Note**: if running tests with XML Calabash 3 there is a version of Saxon included within the package and Saxon doesn't need to be installed separately.
 
 XSpec uses Saxon internally, so it is used for cases where Saxon is not the processor of choice.
 
