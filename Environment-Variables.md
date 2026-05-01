@@ -20,4 +20,4 @@ _**NEW**_: updated with link to footnote 2, plus this needs some words about the
 _**NEW**_: footnote
 
 ## Footnotes
-2. <a name="footnote2" />: SCHXSLT2_TRANSPILER cannot be used when SCHEMATRON_XSLT_* are set, and visa versa.
+2. <a name="footnote2" /> SCHXSLT2_TRANSPILER cannot be used when SCHEMATRON_XSLT_* are set, and visa versa.
