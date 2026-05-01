@@ -1,7 +1,7 @@
 ## Prerequisites
 First, do this:
 
-Download the latest XML Calabash xmlcalabash-3.0.*.zip file from https://codeberg.org/xmlcalabash/xmlcalabash3/releases and unzip it locally.
+Download the latest XML Calabash xmlcalabash-3.x.y.zip file from https://codeberg.org/xmlcalabash/xmlcalabash3/releases and unzip it locally.
 Set an environment variable `XMLCALABASH3_JAR` to the path to `xmlcalabash-app-3.0.45.jar` (or latest available version)
 Next, use any of the following ways to run an XSpec test for XProc. The sample commands use Windows syntax, and they assume you issue the command from the root of the XSpec repository.
 
