@@ -6,7 +6,7 @@ The root element of a test file is x:description.
 
 To test a XProc pipeline, the `x:description` element must have `@xproc` attribute which specifies the path to the XProc file to test. For example:
 
-```
+```xml
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
                xproc="filename.xpl">
 ```
@@ -14,7 +14,7 @@ To test a XProc pipeline, the `x:description` element must have `@xproc` attribu
 ## x:scenario
 Tests are defined using x:scenario elements. Each scenario should have a label that describes it.
 
-```
+```xml
 <x:scenario label="description">
 ```
 
@@ -26,7 +26,7 @@ When the test file is executed by XSpec, each scenario is evaluated by using the
 The `x:call` element is used to define the step to be called.
 Input port values are supplied using the `x:input` element and options are supplied using the `x:option` element.
 
-```
+```xml
 <x:call step="eg:demo">
    <x:input port="source">
       <doc>Sample document</doc>
@@ -77,22 +77,20 @@ Line numbering is set using the `@parameters` attribute as a `map{}`. The map va
 ## x:helper
 `x:helper` allows you to integrate your own test helper modules into the test runner. For example, you can write one or more x:helper lines like this
 
-```
+```xml
 <x:description ...>
   <x:helper xproc="helper.xpl" />
   ...
 ```
 
-and then the public steps or the static options, in a library, can be used in XSpec.
-The test helper steps and static options are only available within the `x:expect` elements.
+and then the public steps, or the static options in a library, can be used in XSpec.
+Note: The test helper steps and static options are only available within the `x:expect` elements.
 
-
-
-XProc ignores `x:helper` with any attributes which are not `@xproc`.
+XSLT test helpers can also be used when testing XProc, [see](Integrating-Your-Own-Test-Helper). 
 
 ## x:import
 Scenarios can be imported from a separate file. This allows more flexibility for organizing your test cases. To import scenarios from another file use the `x:import` element and specify the XSpec file to import using the @href attribute:
 
-```
+```xml
 <x:import href="filename.xspec" />
 ```
