@@ -9,7 +9,7 @@ For example, to run the XSpec test for the XProc file available in the tutorial 
 
 Linux/macOS
 
-```
+```bash
 ant -lib /tmp/xmlcalabash/xmlcalabash-app-3.0.45.jar \
     -Dxspec.xmlcalabash.classpath=/tmp/xmlcalabash/xmlcalabash-app-3.0.45.jar \
     -Dxspec.xml=tutorial/xproc/xproc-testing-demo.xspec \
@@ -18,7 +18,7 @@ ant -lib /tmp/xmlcalabash/xmlcalabash-app-3.0.45.jar \
 
 Windows
 
-```
+```batch
 ant -lib C:\xmlcalabash\xmlcalabash-app-3.0.45.jar ^
     -Dxspec.xmlcalabash.classpath=C:\xmlcalabash\xmlcalabash-app-3.0.45.jar ^
     -Dxspec.xml=tutorial/xproc/xproc-testing-demo.xspec ^
