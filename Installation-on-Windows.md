@@ -36,7 +36,7 @@ You can check that the environment variable is set with:
 set SAXON_
 ```
 
-```
+```console
 C:\>set SAXON_
 SAXON_CP=C:\saxon\saxon-he-12.9.jar
 ```
@@ -49,7 +49,7 @@ If you want to make the change permanent, set the environment variable in System
 
 _**New **_version of the output details (**can be used for Installation on Mac and Linux as well**)
 
-```
+```console
 Usage: xspec [-t|-q|-s|-p|-c|-j|-catalog file|-e|-h] file
 
   file           the XSpec document
