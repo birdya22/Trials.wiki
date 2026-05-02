@@ -12,12 +12,15 @@ Starting in XSpec v4, when testing XProc, this predefined variable is available 
 It contains the document properties for an output port (see the [XProc 3.1: An XML Pipeline Language specification](https://spec.xproc.org/3.1/xproc/#document-properties) for details).
 
 It is a `map(*)` of the properties, with each key being a `QName` and can be accessed like this
+
+```xml
+<x:expect test="map:get($x:document-properties, xs:QName('content-type'))" ...
 ```
-test="map:get($x:document-properties, xs:QName('content-type'))"
-```
+
 or
-```
-test="$x:document-properties?(QName('','content-type'))"
+
+```xml
+<x:expect test="$x:document-properties?(QName('','content-type'))" ...
 ```
 
 
