@@ -19,18 +19,17 @@ XML Calabash 3 run options can be used to specify configuration options that are
 | ---- | ----------- |
 | --configuration | Identifies a configuration file which can include Saxon settings. |
 | --line-numbering | Preserves line numbers in parsed documents, which may mean that line numbers appear in XSpec results if it is set. |
-| --catalog | Identifies a XML catalog file. |
+| --catalog | Identifies a single XML catalog file. The option can be specified multiple times if there are multiple XML catalog files. |
 
 
 ## XSpec XProc Ports and Options
 The XProc ports are listed below:
-| Type | Name | Description |
-| ---- | ---- | ----------- |
-| input | source | Name of XSpec test file. Required. |
-| output | result | File path of the test result HTML. Required. |
-| output | junit | File path of the test result JUnit XML. Optional. |
+| Name   | Type   | Description |
+| ----   | ----   | ----------- |
+| source | input  | Name of XSpec test file. **Required**. |
+| result | output | File path of the test result HTML. **Required**. |
+| junit  | output | File path of the test result JUnit XML. **Optional**. |
  
-
 
 The XProc options for XSpec are listed below.
 
@@ -39,6 +38,7 @@ The XProc options for XSpec are listed below.
 | xspec-home | Location of the XSpec installation. This must use forward slashes, even on Windows, and must end in a forward slash e.g. c:/xspec/. Either this, or a XML catalog, must be specified. |
 | force-focus | The value `#none` (case sensitive) removes focus from all the scenarios. Optional. |
 | html-report-theme | Color palette for HTML report, such as `blackwhite` (black on white), `whiteblack` (white on black), or classic (earlier green/pink design). Defaults to `blackwhite`. |
+| inline-css | If 'true', the HTML report embeds CSS. Use 'true' when serializing to a file that you want to be self-contained. If 'false', the HTML report links to external CSS files. Use 'false' when you are processing the unserialized document within XProc or want a smaller file. Defaults to 'true'. |
 | junit-enabled | Whether to output a JUnit report. Values are 'true' and 'false'. Defaults to 'false'. The report is output on the `junit` port |
 
 ## Footnotes
