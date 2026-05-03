@@ -1,46 +1,89 @@
-## Prerequisites
-First, do this:
+## Introduction
+This page demonstrates how to get started with XSpec and CProc. It runs through a tutorial that tests a XProc step with XSpec. The examples are in the [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/xproc).
 
-Download the latest XML Calabash xmlcalabash-3.x.y.zip file from https://codeberg.org/xmlcalabash/xmlcalabash3/releases and unzip it locally.
-Set an environment variable `XMLCALABASH3_JAR` to the path to `xmlcalabash-app-3.0.45.jar` (or latest available version)
-Next, use any of the following ways to run an XSpec test for XProc. The sample commands use Windows syntax, and they assume you issue the command from the root of the XSpec repository.
+## Requirements
+Make sure that XSpec is installed correctly by running the help message at the end of the installation process:
 
-### Option 1: Run with XML Calabash
+- [Installation on macOS/Linux](https://github.com/xspec/xspec/wiki/Installation-on-Mac-and-Linux)
+- [Installation on Windows](https://github.com/xspec/xspec/wiki/Installation-on-Windows)
+
+Install XML Calabash 3. Details on the requirements are here:
+- [XML Calabash 3](Requirements#xml-calabash-3)
+
+## Your First Test Suite for XProc
+The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/xproc) contains these files:
+
+- [demo.xpl](https://github.com/xspec/xspec/blob/master/tutorial/xproc/demo.xpl)    
+
+A sample XProc step.
+
+- [document.xml](https://github.com/xspec/xspec/blob/master/tutorial/xproc/document.xml)    
+An XML file to for the input document.
+
+- [xproc-testing-demo.xspec](https://github.com/xspec/xspec/blob/master/tutorial/xproc/xproc-testing-demo.xspec)    
+An XSpec test to test the XProc step.
+
+
+## Running the Test Suite for Schematron
+Navigate to your XSpec directory (e.g. `~/xspec/` for macOS/Linux or `C:\xspec\` for Windows) and run the XSpec test suite with this command:
+
+For macOS/Linux:
+```bash
+bin/xspec.sh -p tutorial/xproc/xproc-testing-demo.xspec
 ```
-java ^
-     -jar %XMLCALABASH3_JAR% ^
-     --input:source=tutorial/xproc/xproc-testing-demo.xspec ^
-     --output:result=tutorial/xproc/xproc-testing-demo-xprocresult.html ^
-     src/xproc3/xproc-testing/run-xproc.xpl
-```
 
-### Option 2: Run with a command script
-
-```
-set SAXON_CP=%XMLCALABASH3_JAR%
+For Windows:
+```batch
 bin\xspec.bat -p tutorial\xproc\xproc-testing-demo.xspec
 ```
 
-### Option 3: Run with Ant
+The output in the command line should be similar to this:
 
+```console
+Creating XSpec Directory at tutorial\xproc\xspec...
+
+Creating Test Runner...
+XSpec v4.0.2
+Checking for deprecated Saxon versions: Passed
+
+Running Tests...
+Testing with SAXON HE 12.9 and XML Calabash 3.0.45
+Executing eg:demo with a source document, a document having @xml:id, and a wrapper element name
+returns the document, wrapped and having the specified ID.
+The original document is also available at an output port
+and an incorrect expected result appears in the HTML report.
+      FAILED
+With embedded nodes and no @test, select='/' is optional (XProc only).
+For access to all output ports, omit x:expect/@port.
+
+Formatting Report...
+passed: 4 / pending: 0 / failed: 1 / total: 5
+Report available at tutorial\xproc\xspec\xproc-testing-demo-result.html
+Done.
 ```
-set SAXON_CP=%XMLCALABASH3_JAR%
-ant -lib %SAXON_CP% ^
-    -Dxspec.xmlcalabash.classpath=%XMLCALABASH3_JAR% ^
-    -Dtest.type=p ^
-    -Dxspec.xml=tutorial\xproc\xproc-testing-demo.xspec ^
-    -Dxspec.fail=false
+
+Open the HTML report at tutorial/xproc\xspec\xproc-testing-demo-result.html with your favourite web browser to see the test results. The HTML report should look like this:
+
+<img width="1960" height="700" alt="XProc_Result" src="https://github.com/user-attachments/assets/ee4aa54c-c240-4ab7-b6bc-26826c9026da" />
+
+Note that you invoke the XSpec script against the test (*.xspec file), not the Xproc step (*.xpl file). The XProc filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/master/tutorial/xproc/xproc-testing-demo.xspec#L5) on the `@xproc` attribute:
+
+```xml
+<x:description xmlns:eg="x-urn:tutorial:xproc:xproc-demo"
+  xmlns:map="http://www.w3.org/2005/xpath-functions/map"
+  xmlns:x="http://www.jenitennison.com/xslt/xspec"
+  xproc="demo.xpl">
 ```
 
-### Option 4: Run with an Oxygen transformation scenario
-Clone this repo. Alternatively, download the ZIP-file for this repo and unzip it locally.
-Set an environment variable XMLCALABASH3_JAR to the path of your local XML Calabash 3 xmlcalabash-app-3.0.*.jar file (along with any other jar files that are needed to execute the step you are testing).
-In Oxygen, open the clone's xspec.xpr project file.
-Apply Oxygen's Run XSpec Test transformation scenario to the XSpec test you want to run.
+If everything worked, there should be a new xspec subdirectory in `~/xspec/tutorial/xproc` (or `C:\xspec\tutorial\xproc`). It contains several files generated by XSpec:
 
-### Option 5: Incorporate run-xproc.xpl into your own XProc pipelines
-You're mostly on your own, but feel free to look at the pipelines set up to run all the XSpec tests in a particular test directory. One is for tests expected to run smoothly, and one is for tests expected to raise errors.
-
-[run-xproc-cases.xpl](https://github.com/galtm/xspec/blob/xspec-testing-xproc/test/xproc/run-xproc-cases.xpl)
-[run-xproc-error-cases.xpl](https://github.com/galtm/xspec/blob/xspec-testing-xproc/test/xproc/run-xproc-error-cases.xpl)
+- `xproc-testing-demo-compiled.xsl`    
+The test runner compiled from `xproc-testing-demo.xspec` by the XSpec implementation.
+- `xproc-testing-demo-result.xml`    
+The test results in XML format generated by `xproc-testing-demo-compiled.xsl`.
+- `xproc-testing-demo-result.html`    
+The human-readable HTML test report generated from `xproc-testing-demo-result.xml`.    
+**Most of the time, this is the only file that you'll care about.**
+- `xproc-testing-demo-pipelines.xpl`    
+The XSpec generated XProc pipeline that runs the test step.  
 
