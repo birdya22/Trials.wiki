@@ -14,7 +14,6 @@ Install XML Calabash 3. Details on the requirements are here:
 The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/xproc) contains these files:
 
 - [demo.xpl](https://github.com/xspec/xspec/blob/master/tutorial/xproc/demo.xpl)    
-
 A sample XProc step.
 
 - [document.xml](https://github.com/xspec/xspec/blob/master/tutorial/xproc/document.xml)    
@@ -66,7 +65,7 @@ Open the HTML report at tutorial/xproc\xspec\xproc-testing-demo-result.html with
 
 <img width="1960" height="700" alt="XProc_Result" src="https://github.com/user-attachments/assets/ee4aa54c-c240-4ab7-b6bc-26826c9026da" />
 
-Note that you invoke the XSpec script against the test (*.xspec file), not the Xproc step (*.xpl file). The XProc filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/master/tutorial/xproc/xproc-testing-demo.xspec#L5) on the `@xproc` attribute:
+Note that you invoke the XSpec script against the test (*.xspec file), not the XProc step (*.xpl file). The XProc filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/master/tutorial/xproc/xproc-testing-demo.xspec#L5) on the `@xproc` attribute:
 
 ```xml
 <x:description xmlns:eg="x-urn:tutorial:xproc:xproc-demo"
@@ -87,3 +86,155 @@ The human-readable HTML test report generated from `xproc-testing-demo-result.xm
 - `xproc-testing-demo-pipelines.xpl`    
 The XSpec generated XProc pipeline that runs the test step.  
 
+## Dive into the XSpec Test for XProc
+Now that you have successfully executed your first XSpec test for XProc, let's analyze the XProc step and the XSpec test so that you can learn how to write your own tests.
+
+Open the source files in your favourite XML editor to understand how to write an XSpec test for XProc.
+
+[document.xml](https://github.com/xspec/xspec/blob/master/tutorial/xproc/document.xml)
+[demo.xpl](https://github.com/xspec/xspec/blob/master/tutorial/xproc/demo.xpl)
+[xproc-testing-demo.xspec](https://github.com/xspec/xspec/blob/master/tutorial/xproc/xproc-testing-demo.xspec)
+
+### document.xml
+This XML file contains the following:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<document/>
+```
+
+### demo.xpl
+The XProc step:
+- has a `@type` attribute. This is required because XSpec calls the step using this `@type` value.
+- declares a `source` input port, which will take the contents of the `document.xml` file.
+- declares a `id-data` input port, which _TBS_.
+- declares a `result` output port, which output the result of running the step.
+- declares a `original` output port, which returns the document from the `source` input port.
+- declares an option called `wrapper`, which is the QName of an element used as the `wrap` element. 
+- calls `p:wrap-element` to wrap the source input document with the element named in the `wrapper` option.
+- adds an attribute called `xml-id` to the wrapper element, using a value from the `id-data` input port.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<p:declare-step xmlns:p="http://www.w3.org/ns/xproc" xmlns:eg="x-urn:tutorial:xproc:xproc-demo"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema" name="demo" type="eg:demo" version="3.0"
+    exclude-inline-prefixes="eg xs">
+
+    <!-- Ports -->
+    <p:input port="source" primary="true" content-types="application/xml"/>
+    <p:input port="id-data" content-types="application/xml">
+        <element-with-id xml:id="some-ID-value"/>
+    </p:input>
+    <p:output port="result" primary="true"/>
+    <p:output port="original" pipe="source@demo"/>
+
+    <!-- Options -->
+    <p:option name="wrapper" as="xs:QName" select="QName('','wrapper-element')"/>
+
+    <!-- Body of step -->
+    <p:wrap-sequence wrapper="{$wrapper}"/>
+    <p:add-attribute attribute-name="xml:id">
+        <p:with-option name="attribute-value" select="(//@xml:id)[1]" pipe="id-data@demo"/>
+    </p:add-attribute>
+</p:declare-step>
+```
+
+### xproc-testing-demo.xspec
+This XSpec test file is associated with the XProc file using the `@xproc` attribute of `x:description`.
+
+The XProc step is called using the `@type` value with:
+- `x:input` elements provide values for XProc `p:input` elements
+- `x:option` elements provide the values for XProc `p:option` elements 
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description xmlns:eg="x-urn:tutorial:xproc:xproc-demo"
+  xmlns:map="http://www.w3.org/2005/xpath-functions/map"
+  xmlns:x="http://www.jenitennison.com/xslt/xspec"
+  xproc="demo.xpl">
+
+  <x:scenario>
+    <x:label>Executing eg:demo with a source document, a document having @xml:id, and a wrapper
+      element name</x:label>
+    <x:call step="eg:demo">
+      <x:input port="source">
+        <doc>Sample document</doc>
+      </x:input>
+      <x:input port="id-data">
+        <element-with-id xml:id="a123"/>
+      </x:input>
+      <x:option name="wrapper" select="QName('','outermost')"/>
+    </x:call>
+    <x:expect label="returns the document, wrapped and having the specified ID." port="result"
+      select="/">
+      <outermost xml:id="a123">
+        <doc>Sample document</doc>
+      </outermost>
+    </x:expect>
+    <x:expect label="The original document is also available at an output port" port="original"
+      select="/">
+      <doc>Sample document</doc>
+    </x:expect>
+    <x:expect label="and an incorrect expected result appears in the HTML report." port="original">
+      <doc>Other document</doc>
+    </x:expect>
+    <x:expect label="With embedded nodes and no @test, select='/' is optional (XProc only)."
+      port="result">
+      <outermost xml:id="a123">
+        <doc>Sample document</doc>
+      </outermost>
+    </x:expect>
+    <x:expect label="For access to all output ports, omit x:expect/@port."
+      test="$x:result?ports => map:keys() => count()" select="2"/>
+  </x:scenario>
+
+</x:description>
+```
+
+This XSpec file contains a scenario that calls the `eg:demo` XProc step, supplying data for the two input ports and the `id-data` option.
+The scenario contains a number of expectations which specify the expected results of calling the XProc step. Note that each `x:expect`:
+- can specify the name of an output port using the `@port` attribute,  in this case `result` or `original` to test the document output on the port.
+- can omit the `@port` attribute in which case the `x:expect` has access to the documents from all outut ports.
+
+### returns the document, wrapped and having the specified ID.
+This `x:expect` checks that the document returned on the `result` output port is as expected. That is:
+- the document from the `x:input` `source` port is wrapped by the element named in the `x:option`.
+- the wrapped element contains the `@xml-id` attribute with a value provided in the `x:input` `data-id` port.
+
+### The original document is also available at an output port
+This `x:expect` checks that the document returned on the `original` output port is the same as the document provided on the `x:input` `source` port.
+
+### and an incorrect expected result appears in the HTML report.
+This `x:expect` demonstrates a test that fails. It is checking that the document returned on the `original` output port is not the same as the document provided on the `x:input` `source` port.
+
+_TBS_ insert picture
+
+### With embedded nodes and no @test, select='/' is optional (XProc only).
+This `x:expect` is the same as as the first `x:expect` but does not include the `@select` attribute, as a demonstration that the `@select` attribute does not need to be specified when testing XProc.
+
+### For access to all output ports, omit x:expect/@port.
+This `x:expect` does not specify a `@port` attribute and uses the `$x:result` value to count the number of documents output by the step. See _TBS_ for more details.
+
+
+## Running the Other Tutorial Example
+The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/xproc) contains an example using a XProc library. It can be run in the same way as `xproc-testing-demo.xspec`.
+
+For macOS/Linux:
+
+```bash
+bin/xspec.sh -p tutorial/xproc/xproc-testing-demo-library.xspec
+```
+
+For Windows:
+
+```batch
+bin\xspec.bat -p tutorial\xproc\xproc-testing-demo-library.xspec
+```
+
+Test results will be written to `tutorial/xproc/xspec/` (or `tutorial\xproc\xspec\` for Windows) as `xproc-testing-demo-library-result.html`.
+
+## Going Further
+
+Check out [Writing Scenarios for Xproc](Writing-Scenarios-for-XProc) for more details about XProcsupport in XSpec.
+
+## Credits
+XSpec for XProc was first implemented by Amanda Galtman.
