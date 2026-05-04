@@ -19,6 +19,7 @@
 ## Advanced Usage
 - [XML Catalog Support](XML-Catalog-Support)
 - [Environment Variables](Environment-Variables)
+- [Testing Dynamic Errors](Testing-Dynamic-Errors)
 - [External Transformation](External-Transformation)
 
 ## Schematron
