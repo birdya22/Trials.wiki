@@ -7,3 +7,4 @@ _**NEW:**_ New section about XProc
 
 Note that the `$x:result?err?value` contains a copy of the actual XProc exception.
 
+Note that line and column numbers may only be present if line numbering is enabled for the XProc step.
