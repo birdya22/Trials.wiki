@@ -73,6 +73,64 @@ Line numbering is set using the `@parameters` attribute as a `map{}`. The map va
 ```
 
 ## x:expect
+`x:expect` describes what the 'expected' result should be: things that should be true of the result of the step invocation described by the scenario. Each expectation is specified with an `x:expect` element. The label attribute on the `x:expect` element gives a human-readable description of the expectation.
+
+The result of the step invocation are the documents and their properties, produced on all the output ports. 
+
+Parts of the result can be accessed in the following ways:
+- a document from a specific output port - use the `@port` attribute
+- document properties from a specific port - use the `@port` attribute and the `$x:document-properties` variable to test the document properties (see below)
+- the whole output - omit the `@port` attribute and use the `$x:result` variable (see below)
+
+### The raw actual result (`$x:result`)
+The `$x:result` is a map of the outputs:
+- the keys are the names of the output ports
+- the value of each output port is a map with 2 keys:
+  - `document` - the value if the document for the output port
+  - `document-properties` - the value is a map of the XProc document properties
+
+An example is below:
+
+```json
+map{
+  'output-port1': (
+    map{
+      'document': document{<svg/>},
+      'document-properties': map{QName('', 'content-type'): 'image/svg+xml',...}
+    },
+    map{
+      'document': document{<foo/>},
+      'document-properties': map{QName('', 'content-type'): 'application/xml',...}
+    }
+  ),
+  'output-port2': (
+    map{
+      'document': 0,
+      'document-properties': map{QName('', 'content-type'): 'application/json',...}
+    }
+  )
+}
+```
+
+### The document properties (`$x:document-properties`)
+The `$x:document-properties` is a map of the document properties for a specific output port.
+In the example above the `$x:document-properties` variable contains the value from the `document-properties` key for the specified output port.
+E.g. 
+```xml
+<x:expect port="output-port2" test="$x:document-properties" ...
+```
+gives 
+```json
+map{QName('', 'content-type'): 'application/json',...}
+```
+
+Other aspects of `x:expect` are described in the following sections:
+- [Describing only the expected result](Writing-Scenarios#Describing-only-the-expected-result)
+- [Describing the expected result and filtering the actual result](Writing-Scenarios#Describing-the-expected-result-and-filtering-the-actual-result)
+- [Describing an `xs:boolean` XPath expression](Writing-Scenarios#describing-an-xsboolean-xpath-expression)
+- [Ignoring some portions (...) in the expected result](Writing-Scenarios#ignoring-some-portions--in-the-expected-result)
+
+
 
 ## x:helper
 `x:helper` allows you to integrate your own test helper modules into the test runner. For example, you can write one or more x:helper lines like this
@@ -86,7 +144,7 @@ Line numbering is set using the `@parameters` attribute as a `map{}`. The map va
 and then the public steps, or the static options in a library, can be used in XSpec.
 Note: The test helper steps and static options are only available within the `x:expect` elements.
 
-XSLT test helpers can also be used when testing XProc, [see](Integrating-Your-Own-Test-Helper). 
+XSLT test helpers can also be used when testing XProc, see [Integrating Your Own Test Helper](Integrating-Your-Own-Test-Helper). 
 
 ## x:import
 Scenarios can be imported from a separate file. This allows more flexibility for organizing your test cases. To import scenarios from another file use the `x:import` element and specify the XSpec file to import using the @href attribute:
