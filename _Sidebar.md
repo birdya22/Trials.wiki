@@ -12,6 +12,7 @@
 - [Writing Scenarios](Writing-Scenarios)
 - [Nesting Scenarios](Nesting-Scenarios)
 - [Selecting Nodes](Selecting-Nodes)
+- [Whitespace only Text Nodes](Whitespace-only-Text-Nodes)
 - [Special Names](Special-Names)
 
 ## Running Scenarios
