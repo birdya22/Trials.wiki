@@ -6,6 +6,7 @@
 - [Installation on Windows](Installation-on-Windows)
 
 ## Getting Started
+- [Getting Started](Getting-Started)
 
 ## Writing Scenarios
 - [Writing Scenarios](Writing-Scenarios)
