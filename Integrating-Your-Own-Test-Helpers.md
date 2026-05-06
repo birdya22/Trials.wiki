@@ -12,7 +12,7 @@ and then the public functions or the global variables implemented in helper.xsl 
 ## XSLT and XQuery
 ...
 
-_**NEW:**_ New section for XProc
+_**NEW:**_ New section for XProc (uses the whitespace helper as the example)
 
 ## XProc
 For example, if a test requires management of whitespace, you may write a helper step, `test-helper:remove-whitespace-only-text` in `test-helper.xpl`:
