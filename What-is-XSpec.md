@@ -1,4 +1,4 @@
-_**NOTE**_: Replacement for text before BDD section
+_**NOTE**_: Replacement for text before BDD section (I may have got a bit carried away with expanding it)
 
 XSpec is a unit test and [behaviour-driven development](https://en.wikipedia.org/wiki/Behavior-driven_development) (BDD) framework for XSLT, XQuery, Schematron and XProc. It is based on the Spec framework of [RSpec](https://rspec.info/), which is a BDD framework for Ruby.
 
