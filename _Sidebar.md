@@ -35,5 +35,3 @@
 - [Writing Scenarios for XProc](Writing-Scenarios-for-XProc)
 - [Setting Configuration Options](Setting-Configuration-Options)
 
-### My Example Set
-- [My Example Set](My-Example-Set)
