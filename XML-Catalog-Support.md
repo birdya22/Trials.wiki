@@ -41,7 +41,7 @@ You can't specify a file system path and a URI at the same time.
 ### Ant Example (Using Saxon jar)
 Windows:
 
-```batch
+```winbatch
 ant ^
     -lib C:\path\to\saxon-he-12.9.jar ^
     -lib C:\path\to\xml-resolver-1.2.jar ^
@@ -51,7 +51,7 @@ ant ^
 
 Linux/macOS:
 
-```bash
+```shell
 ant \
     -lib C:/path/to/saxon-he-12.9.jar \
     -lib C:/path/to/xml-resolver-1.2.jar \
@@ -72,7 +72,7 @@ NOTE: XML Calabash 3 will pick up the default catalog file in the directory XSpe
 
 Windows:
 
-```batch
+```winbatch
 java -jar C:\path\to\xmlcalabash-app-3.x.y.jar ^
      --catalog:test\catalog\01\catalog-public.xml ^
      --catalog:test\catalog\01\catalog-rewriteURI.xml ^
@@ -83,7 +83,7 @@ java -jar C:\path\to\xmlcalabash-app-3.x.y.jar ^
 
 Linux/macOS:
 
-```bash
+```shell
 java -jar /path/to/xmlcalabash-app-3.x.y.jar \
      --catalog:test/catalog/01/catalog-public.xml \
      --catalog:test/catalog/01/catalog-rewriteURI.xml \
@@ -99,13 +99,13 @@ If you have installed XSpec by setting the SAXON_CP environment variable, SAXON_
 
 Windows:
 
-```batch
+```winbatch
 set SAXON_CP=C:\path\to\saxon-he-12.9.jar;C:\path\to\xml-resolver-1.2.jar
 ```
 
 Linux/macOS:
 
-```bash
+```shell
 export SAXON_CP=/path/to/saxon-he-12.9.jar:/path/to/xml-resolver-1.2.jar
 ```
 
@@ -122,7 +122,7 @@ The command line parameter `-catalog` can be used to specify the location of XML
 
 Windows:
 
-```batch
+```winbatch
 bin\xspec.bat ^
     -catalog "test\catalog\01\catalog-public.xml;test\catalog\01\catalog-rewriteURI.xml" ^
     test\catalog\catalog-01_stylesheet.xspec
@@ -130,7 +130,7 @@ bin\xspec.bat ^
 
 macOS/Linux:
 
-```bash
+```shell
 bin/xspec.sh \
     -catalog "test/catalog/01/catalog-public.xml;test/catalog/01/catalog-rewriteURI.xml" \
     test/catalog/catalog-01_stylesheet.xspec
@@ -141,14 +141,14 @@ Alternatively, the environment variable `XML_CATALOG` can be used to specify the
 
 Windows:
 
-```batch
+```winbatch
 set "XML_CATALOG=test\catalog\01\catalog-public.xml;test\catalog\01\catalog-rewriteURI.xml"
 bin\xspec.bat test\catalog\catalog-01_stylesheet.xspec
 ```
 
 Linux/macOS:
 
-```bash
+```shell
 export XML_CATALOG="test/catalog/01/catalog-public.xml;test/catalog/01/catalog-rewriteURI.xml"
 bin/xspec.sh test/catalog/catalog-01_stylesheet.xspec
 ```
