@@ -1,51 +1,51 @@
-_**NOTE:**_ New Installation text for points 1 and 2. The first line should be removed 'For this installation ...'. I can't get the indentation the same.
+_**NOTE:**_ New Installation text for points 1 and 2. The first line should be removed.
 
-1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest master branch, or alternatively clone the master branch of XSpec from GitHub:
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `main` branch, or alternatively clone the `main` branch of XSpec from GitHub:
 
-```
-    git clone https://github.com/xspec/xspec.git
-```
+   ```winbatch
+   git clone https://github.com/xspec/xspec.git
+   ```
 
-For this installation XSpec is assumed to be extracted or cloned to `C:\xspec`.
+  For this installation XSpec is assumed to be extracted or cloned to `C:\xspec`.
 
-2. Open a command prompt and set up the Saxon environment variable. You can either set SAXON_CP to the full classpath containing the jar file:
+2. Open a command prompt and set up the Saxon environment variable. You can either set `SAXON_CP` to the full classpath containing the jar file.
 
-If testing XSLT, XQuery or Schematron use the Saxon jar file:
+   If testing XSLT, XQuery or Schematron use the Saxon jar file:
 
-```batch
-set SAXON_CP=C:\saxon\saxon-he-12.9.jar
-```
+   ```winbatch
+   set SAXON_CP=C:\saxon\saxon-he-12.9.jar
+   ```
 
-If testing XProc use the XML Calabash 3 jar file:
+   If testing XProc use the XML Calabash 3 jar file:
 
-```batch
-set SAXON_CP=C:\xmlcalabash\xmlcalabash-app-3.0.45.jar
-```
+   ```winbatch
+   set SAXON_CP=C:\xmlcalabash\xmlcalabash-app-3.0.45.jar
+   ```
 
-or, alternatively, if testing XSLT, XQuery or Schematron, set SAXON_HOME to the directory which contains the Saxon jar file:
+   or, alternatively, if testing XSLT, XQuery or Schematron, set SAXON_HOME to the directory which contains the Saxon jar file:
 
-```batch
-set SAXON_HOME=C:\saxon
-```
+   ```winbatch
+   set SAXON_HOME=C:\saxon
+   ```
 
-Do not use quotation marks around the path in either variable, even if the directory path includes spaces, such as C:\Program Files\Saxon\.
+   Do not use quotation marks around the path in either variable, even if the directory path includes spaces, such as `C:\Program Files\Saxon\`.
 
-You can check that the environment variable is set with:
+   You can check that the environment variable is set with:
 
-```batch
-set SAXON_
-```
+   ```winbatch
+   set SAXON_
+   ```
 
-```console
-C:\>set SAXON_
-SAXON_CP=C:\saxon\saxon-he-12.9.jar
-```
+   ```console
+   C:\>set SAXON_
+   SAXON_CP=C:\saxon\saxon-he-12.9.jar
+   ```
 
-SAXON_CP has precedence over SAXON_HOME.
+   `SAXON_CP` has precedence over `SAXON_HOME`.
 
-If you want to make the change permanent, set the environment variable in System Control Panel (or [setx command](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/setx)).
+   If you want to make the change permanent, set the environment variable in System Control Panel (or [`setx` command](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/setx)).
 
-...
+
 
 _**New **_version of the output details (**can be used for Installation on Mac and Linux as well**)
 
