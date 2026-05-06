@@ -1,4 +1,4 @@
-_**NEW:**_ XProc example at the top
+_**NEW:**_ XProc example after the XQuery one and an update to the following sentence. Then a new heading for XSLT and XQuery.
 
 XProc:
 
@@ -15,7 +15,7 @@ and then the public functions or the global variables implemented in helper.xsl 
 _**NEW:**_ New section for XProc
 
 ## XProc
-If a test requires management of whitespace, you may write a helper step, `test-helper:remove-whitespace-only-text` in `test-helper.xpl`:
+For example, if a test requires management of whitespace, you may write a helper step, `test-helper:remove-whitespace-only-text` in `test-helper.xpl`:
 
 ```xml
 <p:declare-step type="test-helper:remove-whitespace-only-text">
@@ -33,9 +33,20 @@ and use it in `x:expect/@select`:
   <x:scenario label="...">
     ...
     <x:expect label="No whitespace-only text nodes."
-               port="result" href="expect.xml"
+              port="result"
+              href="expect.xml"
               select="test-helper:remove-whitespace-only-text(.)?result" />
 ```
 
-XSLT test helpers can be used when testing XProc, but XQuery test helpers are ignored.
+XSLT test helpers can also be used when testing XProc, but XQuery test helpers are ignored.
+
+The test runner imports your helper modules; in consequence, your helper modules become integral parts of the testing environment, and can be accessed from:
+- `x:input/@select`
+- `x:option/@select`
+- `x:expect/@test`
+- `x:expect/@select`
+
+
+
+
   
