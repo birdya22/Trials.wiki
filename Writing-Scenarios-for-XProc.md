@@ -50,13 +50,14 @@ The documents can be specified in a number of ways:
 
 To supply multiple documents using `x:input` you can:
 - have more than 1 `p:document` child element
-- embedded a sequence of multiple nodes
+- embed a sequence of multiple nodes
 - use a `@select` that evaluates to a sequence of multiple nodes
 
 **_NOTE:_** these cannot be combined.
 
 ## x:option
 The `x:option` element is used to define a value for an option on the step being called.
+Values can be specified in the same way as for `x:input`.
 
 ## p:document
 The `p:document` element is the XProc `p:document` element. It is not in the XSpec namespace.
