@@ -1,5 +1,5 @@
-## Setting Configuration Options
-When testing XProc, how configuration options are specified for Saxon and XML Calabash 3 depends on how tests are run.
+## Setting Configuration Options when Using XML Calabash 3
+Setting Saxon options, and specifying a XML Calabash3 configuration file differ depending on how tests are run. See below for details.
 
 Details of the XML Calabash 3 configuration options are in the [User Guide](https://docs.xmlcalabash.com/userguide/current/running.html#cli-configuration).
 
@@ -26,5 +26,5 @@ This is done by specifying the absolute URI of the XML Calabash 3 configuration 
 ## Running with XML Calabash 3
 
 ### Setting Saxon and XML Calabash 3 options
-This is done by specifying the options in the XML Calabash 3 configuration file.
+This is done by specifying the options in the XML Calabash 3 configuration file, and specifying the location of the configuration file in the normal way.
 
