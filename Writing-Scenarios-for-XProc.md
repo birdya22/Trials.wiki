@@ -55,9 +55,16 @@ To supply multiple documents using `x:input` you can:
 
 **_NOTE:_** these cannot be combined.
 
+**_NOTE:_** the `p:document` method is the only one that gives a meaningful `base-uri` property within the XProc step. 
+
 ## x:option
 The `x:option` element is used to define a value for an option on the step being called.
-Values can be specified in the same way as for `x:input`.
+Values can be specified in a number of ways:
+- with the `@href` attribute
+- with the `@select` attribute
+- with embedded content
+- with a child `p:document` element
+
 
 ## p:document
 The `p:document` element is the XProc `p:document` element. It is not in the XSpec namespace.
