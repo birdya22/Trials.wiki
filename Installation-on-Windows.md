@@ -1,4 +1,4 @@
-_**NOTE:**_ New Installation text for points 1 and 2. The first line should be removed.
+_**NOTE:**_ New Installation text for points 1 and 2. The line above step 1 in the original wiki page should be removed.
 
 1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `main` branch, or alternatively clone the `main` branch of XSpec from GitHub:
 
@@ -10,7 +10,7 @@ _**NOTE:**_ New Installation text for points 1 and 2. The first line should be r
 
 2. Open a command prompt and set up the Saxon environment variable. You can either set `SAXON_CP` to the full classpath containing the jar file.
 
-   If testing XSLT, XQuery or Schematron use the Saxon jar file:
+   If testing XSLT, XQuery or Schematron, use the Saxon jar file:
 
    ```winbatch
    set SAXON_CP=C:\saxon\saxon-he-12.9.jar
@@ -22,7 +22,7 @@ _**NOTE:**_ New Installation text for points 1 and 2. The first line should be r
    set SAXON_CP=C:\xmlcalabash\xmlcalabash-app-3.0.45.jar
    ```
 
-   or, alternatively, if testing XSLT, XQuery or Schematron, set SAXON_HOME to the directory which contains the Saxon jar file:
+   Alternatively, if testing XSLT, XQuery or Schematron, set `SAXON_HOME` to the directory which contains the Saxon jar file:
 
    ```winbatch
    set SAXON_HOME=C:\saxon
