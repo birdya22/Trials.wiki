@@ -2,9 +2,9 @@
 XSpec tests for XProc are written in an XML document that adheres to the RelaxNG schema [xspec.rnc](https://github.com/xspec/xspec/blob/master/src/schemas/xspec.rnc).
 
 ## x:description
-The root element of a test file is x:description.
+The root element of a test file is `x:description`.
 
-To test a XProc pipeline, the `x:description` element must have `@xproc` attribute which specifies the path to the XProc file to test. For example:
+To test an XProc pipeline, the `x:description` element must have the `@xproc` attribute, which specifies the path to the XProc file to test. For example:
 
 ```xml
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
@@ -12,7 +12,7 @@ To test a XProc pipeline, the `x:description` element must have `@xproc` attribu
 ```
 
 ## x:scenario
-Tests are defined using x:scenario elements. Each scenario should have a label that describes it.
+Tests are defined using `x:scenario` elements. Each scenario should have a label that describes it.
 
 ```xml
 <x:scenario label="description">
@@ -68,10 +68,10 @@ Values can be specified in a number of ways:
 
 ## p:document
 The `p:document` element is the XProc `p:document` element. It is not in the XSpec namespace.
-The element is executed by the XProc processor, not by XSPec, which offers the following functionality:
-- documents loaded via the `@href` attribute have properties defined by the XProc processor, in particular the `content-type`. The XProc processor generally determines the `content-type` based on the file extension e.g. `stylesheet.xsl` would have a `content-type` of `application/xslt+xml` but if the same document was passed to the XProc processor using `x:input href="stylesheet.xsl` the XProc processor receives the document data and the `content-type` would be `application/xml`.
-- line numbering can be turned on or off for the document e.g. if line numbering is turned off by the configuration file it can be turned on for the document, which could be beneficial if validating the document in the XProc step as line and column numbers are likely to be available if any errors occur.
-- XProc variables, defined in the XProc pipeline file can be used, but XSpec variables, such as `$x:xspec-uri` cannot be used.
+The element is executed by the XProc processor, not by XSpec, which offers the following functionality:
+- documents loaded via the `@href` attribute have properties defined by the XProc processor, in particular the `content-type`. The XProc processor generally determines the `content-type` based on the file extension. For example, `stylesheet.xsl` would have a `content-type` of `application/xslt+xml`, but if the same document were passed to the XProc processor using `x:input href="stylesheet.xsl"`, the XProc processor would receive the document data and the `content-type` would be `application/xml`.
+- line numbering can be turned on or off for the document, e.g., if line numbering is turned off by the configuration file it can be turned on for the document. That could be beneficial if validating the document in the XProc step, as line and column numbers are likely to be available if any errors occur.
+- XProc variables defined in the XProc pipeline file can be used, but XSpec variables, such as `$x:xspec-uri`, cannot be used.
 
 ### Setting `line-numbering`
 Line numbering is set using the `@parameters` attribute as a `map{}`. The map value can be specified using a namespace prefix or an expanded QName as shown below:
@@ -81,9 +81,9 @@ Line numbering is set using the `@parameters` attribute as a `map{}`. The map va
 ```
 
 ## x:expect
-`x:expect` describes what the 'expected' result should be: things that should be true of the result of the step invocation described by the scenario. Each expectation is specified with an `x:expect` element. The label attribute on the `x:expect` element gives a human-readable description of the expectation.
+`x:expect` describes what the 'expected' result should be: things that should be true of the results of the step invocation described by the scenario. Each expectation is specified with an `x:expect` element. The label attribute on the `x:expect` element gives a human-readable description of the expectation.
 
-The result of the step invocation are the documents and their properties, produced on all the output ports. 
+The results of the step invocation are the documents and their properties, produced on all the output ports. 
 
 Parts of the result can be accessed in the following ways:
 - a document from a specific output port - use the `@port` attribute
@@ -91,7 +91,7 @@ Parts of the result can be accessed in the following ways:
 - the whole output - omit the `@port` attribute and use the `$x:result` variable (see below)
 
 ### The raw actual result (`$x:result`)
-The `$x:result` is a map of the outputs:
+The `$x:result` value is a map of the outputs:
 - the keys are the names of the output ports
 - the value of each output port is a map with 2 keys:
   - `document` - the value if the document for the output port
@@ -121,8 +121,8 @@ map{
 ```
 
 ### The document properties (`$x:document-properties`)
-The `$x:document-properties` is a map of the document properties for a specific output port.
-In the example above the `$x:document-properties` variable contains the value from the `document-properties` key for the specified output port.
+The `$x:document-properties` value is a map of the document properties for a specific output port.
+In the example above, the `$x:document-properties` variable contains the value from the `document-properties` key for the specified output port.
 E.g. 
 ```xml
 <x:expect port="output-port2" test="$x:document-properties" ...
@@ -141,7 +141,7 @@ Other aspects of `x:expect` are described in the following sections:
 
 
 ## x:helper
-`x:helper` allows you to integrate your own test helper modules into the test runner. For example, you can write one or more x:helper lines like this
+`x:helper` allows you to integrate your own test helper modules into the test runner. For example, you can write one or more `x:helper` lines like this
 
 ```xml
 <x:description ...>
@@ -152,7 +152,7 @@ Other aspects of `x:expect` are described in the following sections:
 and then the public steps, or the static options in a library, can be used in XSpec.
 Note: The test helper steps and static options are only available within the `x:expect` elements.
 
-XSLT test helpers can also be used when testing XProc, see [Integrating Your Own Test Helper](Integrating-Your-Own-Test-Helper). 
+XSLT test helpers can also be used when testing XProc; see [Integrating Your Own Test Helper](Integrating-Your-Own-Test-Helper). 
 
 ## x:import
 Scenarios can be imported from a separate file. This allows more flexibility for organizing your test cases. To import scenarios from another file use the `x:import` element and specify the XSpec file to import using the @href attribute:
