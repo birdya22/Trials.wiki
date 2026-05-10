@@ -139,6 +139,9 @@ The XProc step:
 ### `xproc-testing-demo.xspec`
 This XSpec test file is associated with the XProc file using the `@xproc` attribute of `x:description`.
 
+This XSpec file contains a scenario that calls the `eg:demo` XProc step, supplying data for the two input ports and the `wrapper` option.
+The scenario also contains a number of expectations which specify the expected results of calling the XProc step (details of the `x:expect` elements are described after the code).
+
 The XProc step is called using the `x:call` element with a `@step` attribute, using the `@type` value of the step:
 - `x:input` elements provide values for XProc `p:input` elements
   - the `source` port document is `document.xml`, which is loaded by the XProc processor using the standard XProc `p:document` step.
@@ -150,7 +153,8 @@ The XProc step is called using the `x:call` element with a `@step` attribute, us
 <?xml version="1.0" encoding="UTF-8"?>
 <x:description xmlns:eg="x-urn:tutorial:xproc:xproc-demo"
   xmlns:map="http://www.w3.org/2005/xpath-functions/map" xmlns:p="http://www.w3.org/ns/xproc"
-  xmlns:x="http://www.jenitennison.com/xslt/xspec" version="4.0" xproc="demo.xpl">
+  xmlns:x="http://www.jenitennison.com/xslt/xspec" version="4.0"
+  xproc="demo.xpl">
 
   <x:scenario>
     <x:label>Executing eg:demo with a source document, a document having @xml:id, and a wrapper
@@ -164,54 +168,71 @@ The XProc step is called using the `x:call` element with a `@step` attribute, us
       </x:input>
       <x:option name="wrapper" select="QName('','outermost')"/>
     </x:call>
-    <x:expect label="returns the document, wrapped and having the specified ID." port="result"
-      select="/">
-      <outermost xml:id="a123">
-        <doc>Sample document</doc>
-      </outermost>
-    </x:expect>
-    <x:expect label="The original document is also available at an output port" port="original"
-      select="/">
-      <doc>Sample document</doc>
-    </x:expect>
-    <x:expect label="and an incorrect expected result appears in the HTML report." port="original">
-      <doc>Other document</doc>
-    </x:expect>
-    <x:expect label="With embedded nodes and no @test, select='/' is optional (XProc only)."
-      port="result">
-      <outermost xml:id="a123">
-        <doc>Sample document</doc>
-      </outermost>
-    </x:expect>
-    <x:expect label="For access to all output ports, omit x:expect/@port."
-      test="$x:result?ports => map:keys() => count()" select="2"/>
+    <x:expect label="returns the document, wrapped and having the specified ID." .../>
+    <x:expect label="The original document is also available at an output port" .../>
+    <x:expect label="and an incorrect expected result appears in the HTML report." .../>
+    <x:expect label="With embedded nodes and no @test, select='/' is optional (XProc only)." .../>
+    <x:expect label="For access to all output ports, omit x:expect/@port." ... />
   </x:scenario>
-
 </x:description>
 ```
 
- Note that each `x:expect`:
+`x:expect`:
 - can specify the name of an output port using the `@port` attribute to test the document output on the port. In this case the port is `result` or `original` .
 - can omit the `@port` attribute in which case the `x:expect` has access to the documents from all output ports.
 
+Each `x:expect` is described below, with the associated code.
+
 ### returns the document, wrapped and having the specified ID.
+```xml
+<x:expect label="returns the document, wrapped and having the specified ID." port="result"
+  select="/">
+  <outermost xml:id="a123">
+    <doc>Sample document</doc>
+  </outermost>
+</x:expect>
+```
+
 This `x:expect` checks that the document returned on the `result` output port is as expected. That is:
 - the document from the `x:input` `source` port is wrapped by the element named in the `x:option`.
 - the wrapped element contains the `@xml:id` attribute with a value provided in the `x:input` `data-id` port.
 
 ### The original document is also available at an output port
+```xml
+<x:expect label="The original document is also available at an output port" port="original"
+  select="/">
+  <doc>Sample document</doc>
+</x:expect>
+```
 This `x:expect` checks that the document returned on the `original` output port is the same as the document provided on the `x:input` `source` port.
 
 ### and an incorrect expected result appears in the HTML report.
-This `x:expect` demonstrates a test that fails. It is checking that the document returned on the `original` output port is not the same as the document provided on the `x:input` `source` port.
+```xml
+<x:expect label="and an incorrect expected result appears in the HTML report." port="original">
+  <doc>Other document</doc>
+</x:expect>
+```
+This `x:expect` demonstrates a test that fails. The embedded document is not the same as the one returned on the `original` output port.
 
-_TBS_ insert picture
+The failure can be seen in the HTML report above.
 
 ### With embedded nodes and no @test, select='/' is optional (XProc only).
+```xml
+<x:expect label="With embedded nodes and no @test, select='/' is optional (XProc only)."
+  port="result">
+  <outermost xml:id="a123">
+    <doc>Sample document</doc>
+  </outermost>
+</x:expect>
+```
 This `x:expect` is the same as as the first `x:expect` but does not include the `@select` attribute, as a demonstration that the `@select` attribute does not need to be specified when testing XProc.
 
 ### For access to all output ports, omit x:expect/@port.
-This `x:expect` does not specify a `@port` attribute and uses the `$x:result` value to count the number of documents output by the step. See _TBS_ for more details.
+```xml
+<x:expect label="For access to all output ports, omit x:expect/@port."
+  test="$x:result?ports => map:keys() => count()" select="2"/>
+```
+This `x:expect` does not specify a `@port` attribute and uses the `$x:result` value to count the number of documents output by the step. See [The raw actual result ($x:result)](Writing-Scenarios-for-XProc#the-raw-actual-result-xresult) for more details.
 
 
 ## Running the Other Tutorial Example
