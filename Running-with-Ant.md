@@ -46,4 +46,4 @@ _**NOTE**_: amended Ant properties - what do they need to say now XSpec supports
 | xspec.schematron.preprocessor.step3[¹](#Footnotes) | TBS |
 
 ### Footnotes
-1. SCHXSLT2_TRANSPILER cannot be used when SCHEMATRON_XSLT_* are set, and visa versa.
+1. SCHXSLT2_TRANSPILER cannot be used when SCHEMATRON_XSLT_* are set, and vice versa.
