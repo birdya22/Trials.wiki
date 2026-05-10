@@ -1,4 +1,3 @@
-## Setting Configuration Options when Using XML Calabash 3
 Setting Saxon options and specifying a XML Calabash3 configuration file differ depending on how tests are run. See below for details.
 
 Details of the XML Calabash 3 configuration options are in the [User Guide](https://docs.xmlcalabash.com/userguide/current/running.html#cli-configuration).
