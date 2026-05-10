@@ -26,8 +26,6 @@ XSpec requires the Saxon processor running on Java.
 
 **Note**: if running tests with XML Calabash 3 Saxon doesn't need to be installed separately because there is a version of Saxon included within the XML Calabash 3 package.
 
-XSpec uses Saxon internally, so it is used for cases where Saxon is not the processor of choice.
-
 Saxon can be downloaded from:
 
 - [Saxon HE](https://github.com/Saxonica/Saxon-HE/) (open source)
@@ -74,8 +72,8 @@ The XQS processor is part of the XSpec package.
 XSpec is tested with:
 - [Java](https://adoptium.net/en-GB/temurin/releases) 17 and 21, using the Eclipse Temurin distributions of OpenJDK
 - [Saxon](https://www.saxonica.com/download/java.xml) 11 and 12. Only Saxon 12 is recommended, however.
-- [Ant](https://ant.apache.org/bindownload.cgi) 1.10.x
-- [XML Calabash 3](https://codeberg.org/xmlcalabash/xmlcalabash3) 3.0.45 and the BaseX extension
-- [BaseX](https://basex.org/) 12.2
-- [SchXslt2](https://codeberg.org/SchXslt/schxslt2) 1.10.3
-- [XQS](https://github.com/AndrewSales/XQS) 1.1.5
+- [Ant](https://ant.apache.org/bindownload.cgi) 1.10.14
+- [XML Calabash 3](https://codeberg.org/xmlcalabash/xmlcalabash3) and the BaseX extension: latest or near-latest released version
+- [BaseX](https://basex.org/): latest released version
+- [SchXslt2](https://codeberg.org/SchXslt/schxslt2): latest released version
+- [XQS](https://github.com/AndrewSales/XQS): latest released version
