@@ -10,13 +10,15 @@ Make sure that XSpec is installed correctly by running the help message at the e
 Install XML Calabash 3. Details on the requirements are here:
 - [XML Calabash 3](Requirements#xml-calabash-3)
 
+Note: the `SAXON_CP` environment variable needs to be set to the value of the XML Calabash 3 jar file.
+
 ## Your First Test Suite for XProc
 The [tutorial directory](https://github.com/xspec/xspec/tree/main/tutorial/xproc) contains these files:
 
 - [`demo.xpl`](https://github.com/xspec/xspec/blob/main/tutorial/xproc/demo.xpl)    
 A sample XProc step.
 - [`document.xml`](https://github.com/xspec/xspec/blob/main/tutorial/xproc/document.xml)    
-An XML file to for the input document.
+An XML file for the input document.
 - [`xproc-testing-demo.xspec`](https://github.com/xspec/xspec/blob/main/tutorial/xproc/xproc-testing-demo.xspec)    
 An XSpec test to test the XProc step.
 
@@ -92,18 +94,18 @@ Open the source files in your favourite XML editor to understand how to write an
 [demo.xpl](https://github.com/xspec/xspec/blob/main/tutorial/xproc/demo.xpl)
 [xproc-testing-demo.xspec](https://github.com/xspec/xspec/blob/main/tutorial/xproc/xproc-testing-demo.xspec)
 
-### document.xml
+### `document.xml`
 This XML file contains the following:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <doc>Sample document</doc>
 ```
 
-### demo.xpl
+### `demo.xpl`
 The XProc step:
-- has a `@type` attribute. This is required because XSpec calls the step using this as the step name.
+- has a `@type` attribute. This is required because XSpec calls the step using its type.
 - declares a `source` input port, which will take the contents of the `document.xml` file.
-- declares an `id-data` input port, which _TBS_.
+- declares an `id-data` input port, for an XML document containing an `xml:id` attribute".
 - declares a `result` output port, which outputs the result of running the step.
 - declares an `original` output port, which returns the document from the `source` input port.
 - declares an option called `wrapper`, which is the QName of an element used as the wrapper element. 
@@ -134,7 +136,7 @@ The XProc step:
 </p:declare-step>
 ```
 
-### xproc-testing-demo.xspec
+### `xproc-testing-demo.xspec`
 This XSpec test file is associated with the XProc file using the `@xproc` attribute of `x:description`.
 
 The XProc step is called using the `x:call` element with a `@step` attribute, using the `@type` value of the step:
@@ -188,8 +190,7 @@ The XProc step is called using the `x:call` element with a `@step` attribute, us
 </x:description>
 ```
 
-This XSpec file contains a scenario that calls the `eg:demo` XProc step, supplying data for the two input ports and the `wrapper` option.
-The scenario contains a number of expectations which specify the expected results of calling the XProc step. Note that each `x:expect`:
+ Note that each `x:expect`:
 - can specify the name of an output port using the `@port` attribute to test the document output on the port. In this case the port is `result` or `original` .
 - can omit the `@port` attribute in which case the `x:expect` has access to the documents from all output ports.
 
