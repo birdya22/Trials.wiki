@@ -41,5 +41,5 @@ Done.
 
 **_NOTE_**: new XProc 3 bullet for the end of the page
 
-- Running XSpec with [XProc 3](Running-with-XProc#run-an-xspec-test-with-xproc-version-3) only generates end user files by default, meaning that temporary files do not clutter up your project folders.
+- By default, running XSpec with [XProc 3](Running-with-XProc#run-an-xspec-test-with-xproc-version-3) generates only end-user files, meaning that temporary files do not clutter up your project folders.
 
