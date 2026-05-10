@@ -20,7 +20,7 @@ Tests are defined using `x:scenario` elements. Each scenario should have a label
 
 Scenarios can be [nested](https://github.com/xspec/xspec/wiki/Nesting-Scenarios), shared, [focused, or pending](https://github.com/xspec/xspec/wiki/Focusing-Your-Efforts).
 
-When the test file is executed by XSpec, each scenario is evaluated by using the XProc pipeline to run the specified step and then checking the result to find out if the result matches the expectations.
+When the test file is executed by XSpec, each scenario is evaluated by using the XProc file to run the specified step and then checking the results to find out if they matche the expectations.
 
 ## x:call
 The `x:call` element is used to define the step to be called.
@@ -29,7 +29,7 @@ Input port values are supplied using the `x:input` element and options are suppl
 ```xml
 <x:call step="eg:demo">
    <x:input port="source">
-      <doc>Sample document</doc>
+      <p:document href="document.xml"/>
    </x:input>
    <x:input port="id-data">
       <element-with-id xml:id="a123"/>
@@ -41,7 +41,7 @@ Input port values are supplied using the `x:input` element and options are suppl
 ## x:input
 The `x:input` element is used to define documents for an input port on the step being called.
 It must specify the port name in the `@port` attribute.
-The `@as` attribute can be set to define the type of documents in the `x:input` element.
+The `@as` attribute can be set to define the sequence type of documents in the `x:input` element (it has no effect when using child `p:document` elements).
 The documents can be specified in a number of ways:
 - with the `@href` attribute
 - with the `@select` attribute
@@ -50,7 +50,7 @@ The documents can be specified in a number of ways:
 
 To supply multiple documents using `x:input` you can:
 - have more than 1 `p:document` child element
-- embed a sequence of multiple nodes
+- embed multiple nodes as siblings
 - use a `@select` that evaluates to a sequence of multiple nodes
 
 **_NOTE:_** these cannot be combined.
@@ -59,6 +59,7 @@ To supply multiple documents using `x:input` you can:
 
 ## x:option
 The `x:option` element is used to define a value for an option on the step being called.
+The `@as` attribute can be set to define the sequence type of the `x:option` element (it has no effect when using a child `p:document` element).
 Values can be specified in a number of ways:
 - with the `@href` attribute
 - with the `@select` attribute
@@ -70,6 +71,7 @@ Values can be specified in a number of ways:
 The `p:document` element is the XProc `p:document` element. It is not in the XSpec namespace.
 The element is executed by the XProc processor, not by XSpec, which offers the following functionality:
 - documents loaded via the `@href` attribute have properties defined by the XProc processor, in particular the `content-type`. The XProc processor generally determines the `content-type` based on the file extension. For example, `stylesheet.xsl` would have a `content-type` of `application/xslt+xml`, but if the same document were passed to the XProc processor using `x:input href="stylesheet.xsl"`, the XProc processor would receive the document data and the `content-type` would be `application/xml`.
+- the `@href` value can be an attribute value template (AVT). 
 - line numbering can be turned on or off for the document, e.g., if line numbering is turned off by the configuration file it can be turned on for the document. That could be beneficial if validating the document in the XProc step, as line and column numbers are likely to be available if any errors occur.
 - XProc variables defined in the XProc pipeline file can be used, but XSpec variables, such as `$x:xspec-uri`, cannot be used.
 
@@ -127,7 +129,9 @@ E.g.
 ```xml
 <x:expect port="output-port2" test="$x:document-properties" ...
 ```
-gives 
+
+evaluates the `test` attribute as
+ 
 ```json
 map{QName('', 'content-type'): 'application/json',...}
 ```
