@@ -105,7 +105,7 @@ This XML file contains the following:
 The XProc step:
 - has a `@type` attribute. This is required because XSpec calls the step using its type.
 - declares a `source` input port, which will take the contents of the `document.xml` file.
-- declares an `id-data` input port, for an XML document containing an `xml:id` attribute".
+- declares an `id-data` input port, for an XML document containing an `xml:id` attribute.
 - declares a `result` output port, which outputs the result of running the step.
 - declares an `original` output port, which returns the document from the `source` input port.
 - declares an option called `wrapper`, which is the QName of an element used as the wrapper element. 
