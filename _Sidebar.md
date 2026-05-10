@@ -27,7 +27,6 @@
 - [External Transformation](External-Transformation)
 
 ## Schematron
-- [Getting Started with XSpec and Schematron](Getting-Started-with-XSpec-and-Schematron)
 - [Writing Scenarios for Schematron](Writing-Scenarios-for-Schematron)
 
 ## XProc
