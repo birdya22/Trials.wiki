@@ -93,7 +93,7 @@ Parts of the result can be accessed in the following ways:
 - the whole output - omit the `@port` attribute and use the `$x:result` variable (see below)
 
 ### The raw actual result (`$x:result`)
-The `$x:result` value is a map of the outputs:
+The `$x:result` value is a map with a key named 'ports', that is itself a map of the outputs:
 - the keys are the names of the output ports
 - the value of each output port is a map with 2 keys:
   - `document` - the value if the document for the output port
@@ -103,22 +103,25 @@ An example is below:
 
 ```json
 map{
-  'output-port1': (
-    map{
-      'document': document{<svg/>},
-      'document-properties': map{QName('', 'content-type'): 'image/svg+xml',...}
-    },
-    map{
-      'document': document{<foo/>},
-      'document-properties': map{QName('', 'content-type'): 'application/xml',...}
-    }
-  ),
-  'output-port2': (
-    map{
-      'document': 0,
-      'document-properties': map{QName('', 'content-type'): 'application/json',...}
-    }
-  )
+   'ports':
+     map{
+         'output-port1': (
+          map{
+              'document': document{<svg/>},
+              'document-properties': map{QName('', 'content-type'): 'image/svg+xml',...}
+             },
+         map{
+             'document': document{<foo/>},
+             'document-properties': map{QName('', 'content-type'): 'application/xml',...}
+            }
+         ),
+       'output-port2': (
+        map{
+            'document': 0,
+            'document-properties': map{QName('', 'content-type'): 'application/json',...}
+           }
+        )
+     }
 }
 ```
 
