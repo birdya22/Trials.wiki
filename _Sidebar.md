@@ -22,7 +22,7 @@
 ## Advanced Usage
 - [XML Catalog Support](XML-Catalog-Support)
 - [Testing Dynamic Errors](Testing-Dynamic-Errors)
-- [Integrating Your Own Test Helpers](Integrating-Your-Own-Test-Helpers)
+
 
 
 ## Schematron
