@@ -10,8 +10,7 @@
 
 ## Writing Scenarios
 - [Writing Scenarios](Writing-Scenarios)
-- [Nesting Scenarios](Nesting-Scenarios)
-- [Special Names](Special-Names)
+
 
 ## Running Scenarios
 
