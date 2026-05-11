@@ -44,7 +44,7 @@ The test runner imports your helper modules, which can be used in XPath expressi
 - `@select` attributes
 - `@test` attributes
 - text value templates (TVTs)
-- attribute value templates (AVTs), outpside of `<p:document>`
+- attribute value templates (AVTs), outside of `<p:document>`
 
 
 
