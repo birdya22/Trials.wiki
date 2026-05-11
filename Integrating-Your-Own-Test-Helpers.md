@@ -32,7 +32,7 @@ and use it in `x:expect/@select`:
   <x:helper xproc="test-helper.xpl" />
   <x:scenario label="...">
     ...
-    <x:expect label="No whitespace-only text nodes."
+    <x:expect label="Matches expect.xml after removal of whitespace-only text nodes."
               port="result"
               href="expect.xml"
               select="test-helper:remove-whitespace-only-text(.)?result" />
@@ -40,11 +40,12 @@ and use it in `x:expect/@select`:
 
 XSLT test helpers can also be used when testing XProc, but XQuery test helpers are ignored.
 
-The test runner imports your helper modules; in consequence, your helper modules become integral parts of the testing environment, and can be accessed from:
-- `x:input/@select`
-- `x:option/@select`
-- `x:expect/@test`
-- `x:expect/@select`
+The test runner imports your helper modules, which can be used in XPath expressions in:
+- `@select` attributes
+- `@test` attributes
+- text value templates (TVTs)
+- attribute value templates (AVTs), outpside of `<p:document>`
+
 
 
 
