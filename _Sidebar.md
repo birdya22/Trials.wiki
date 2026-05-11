@@ -9,7 +9,7 @@
 - [Getting Started](Getting-Started)
 
 ## Writing Scenarios
-- [Writing Scenarios](Writing-Scenarios)
+
 
 
 ## Running Scenarios
