@@ -11,7 +11,6 @@
 ## Writing Scenarios
 - [Writing Scenarios](Writing-Scenarios)
 - [Nesting Scenarios](Nesting-Scenarios)
-- [Selecting Nodes](Selecting-Nodes)
 - [Special Names](Special-Names)
 
 ## Running Scenarios
