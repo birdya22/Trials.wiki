@@ -3,7 +3,7 @@
 
 ## Installation
 
-- [Installation on Windows](Installation-on-Windows)
+
 
 ## Getting Started
 
