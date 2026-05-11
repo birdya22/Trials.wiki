@@ -30,7 +30,7 @@
 - [Writing Scenarios for Schematron](Writing-Scenarios-for-Schematron)
 
 ## XProc
-- [Getting Started with XSpec for Testing XProc](Getting-Started-with-XSpec-for-Testing-XProc)
+
 
 
 
