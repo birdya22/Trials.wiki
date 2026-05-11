@@ -25,7 +25,7 @@ ant -lib C:\xmlcalabash\xmlcalabash-app-3.0.45.jar ^
     -Dtest.type=p
 ```
 
-As in the examples given for the XSpec tests for XSLT, add the option `-Dxspec.fail=false` to complete the build even with failing tests. For other options, see the list of [Ant properties](#ant-properties).
+Note that this specific build fails because one test doesn't pass. As in the examples given for the XSpec tests for XSLT, add the option `-Dxspec.fail=false` to complete the build even with failing tests. For other options, see the list of [Ant properties](#ant-properties).
 
 
 _**NOTE**_: new Ant properties. I have added the JUnit ones as well/
