@@ -25,6 +25,8 @@ ant -lib C:\xmlcalabash\xmlcalabash-app-3.0.45.jar ^
     -Dtest.type=p
 ```
 
+As in the examples given for the XSpec tests for XSLT, add the option `-Dxspec.fail=false` to complete the build even with failing tests. For other options, see the list of [Ant properties](#ant-properties).
+
 
 _**NOTE**_: new Ant properties. I have added the JUnit ones as well/
 
@@ -41,9 +43,9 @@ _**NOTE**_: amended Ant properties - what do they need to say now XSpec supports
 
 | Name | Description |
 | ---- | ----------- |
-| `xspec.schematron.preprocessor.step1`[¹](#Footnotes) | TBS |
-| `xspec.schematron.preprocessor.step2`[¹](#Footnotes) | TBS |
-| `xspec.schematron.preprocessor.step3`[¹](#Footnotes) | TBS |
+| `xspec.schematron.preprocessor.step1`[¹](#Footnotes) | **(Deprecated as of v4.0)** File path of an XSLT for the 1st step of compiling a Schematron schema with SchXslt. Use this property only if you want to use SchXslt instead of SchXslt2. |
+| `xspec.schematron.preprocessor.step2`[¹](#Footnotes) | **(Deprecated as of v4.0)** File path of an XSLT for the 2nd step of compiling a Schematron schema with SchXslt. Use this property only if you want to use SchXslt instead of SchXslt2. |
+| `xspec.schematron.preprocessor.step3`[¹](#Footnotes) | **(Deprecated as of v4.0)** File path of an XSLT for the 3rd step of compiling a Schematron schema with SchXslt. Use this property only if you want to use SchXslt instead of SchXslt2. |
 
 ### Footnotes
 1. `SCHXSLT2_TRANSPILER` cannot be used when `SCHEMATRON_XSLT_*` are set, and vice versa.
