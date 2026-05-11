@@ -1,5 +1,5 @@
 ## Intro
-- [What is XSpec](What-is-XSpec)?
+
 
 ## Installation
 
