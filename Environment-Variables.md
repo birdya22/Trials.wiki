@@ -11,9 +11,9 @@ _**NEW**_: updated with link to footnote 2, plus this needs some words about the
 
 | Environment Variable | Description |
 | -------------------- | ----------- |
-| `SCHEMATRON_XSLT_INCLUDE`[²](#Footnotes) | TBS |
-| `SCHEMATRON_XSLT_EXPAND`[²](#Footnotes) | TBS |
-| `SCHEMATRON_XSLT_COMPILE`[²](#Footnotes) | TBS |
+| `SCHEMATRON_XSLT_INCLUDE`[²](#Footnotes) | **(Deprecated as of v4.0)** File path of an XSLT for the 1st step of compiling a Schematron schema with SchXslt. Use this property only if you want to use SchXslt instead of SchXslt2. |
+| `SCHEMATRON_XSLT_EXPAND`[²](#Footnotes) | **(Deprecated as of v4.0)** File path of an XSLT for the 2nd step of compiling a Schematron schema with SchXslt. Use this property only if you want to use SchXslt instead of SchXslt2. |
+| `SCHEMATRON_XSLT_COMPILE`[²](#Footnotes) | **(Deprecated as of v4.0)** File path of an XSLT for the 3rd step of compiling a Schematron schema with SchXslt. Use this property only if you want to use SchXslt instead of SchXslt2. |
 
 _**NEW**_: footnote
 
