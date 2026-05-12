@@ -1,28 +1,39 @@
-## Setting Configuration Options
-When testing XProc, configuration options are specified differently depending on how tests are run.
+## Thoughts on supporting XQuery with BaseX
 
-## Running with `xspec.bat` or `xspec.sh`
+The current situation with external executables is as follows:
+- XML Calabash 3 required for testing XProc
+- XML Calabash 3 with BaseX extension required for testing XQuery with BaseX
+- BaseX required for testing Schematron with XQuery-based query-binding
+- BaseX required for testing with XQuery (scripts and Ant)
 
-### Setting Saxon options
-This is done the same way as for other testing scenarios by specifying the options in the `SAXON_CUSTOM_OPTIONS` environment variable.
- 
-### Setting XML Calabash 3 options
-This is done by specifying the name of the XML Calabash 3 configuration file in the `XMLCALABASH_CONFIG` environment variable.
+There are 4? cases to consider:
+1. End user running tests
+2. BATS tests run via script commands
+3. End to End tests run via Ant
+4. Other tests run via Ant
 
-**NOTE:** You cannot specify Saxon options in the XML Calabash 3 configuration file.
+Internal tests have a PI 'xspec-test' which defines Ant properties to set when running the tests.
+Note that none of the files in the tutorial directory have any of these PIs (because it would be confusing to the end user).
 
-## Running with Ant
+The configuration settings for all of these have to work together.
+My current thoughts are about BaseX configuration for Schematron and XQuery in Ant.
 
-### Setting Saxon options
-This is done the same way as for other testing scenarios by specifying the options in the `saxon.custom.options` property.
+The current situation is that run-e2e-tests.cmd sets the following:
+- -Dxspec.xmlcalabash.classpath="%XMLCALABASH3_JAR%"
+- -Dxspec.basex.classpath="%BASEX_JAR%"
 
-### Setting XML Calabash 3 options
-This is done by specifying the absolute URI of the XML Calabash 3 configuration file in the `xspec.xmlcalabash.config` property. The value must be an absolute URI, using forward slashes '/' e.g. `file:///C:/xmlcalabash/xmlcalabash3.xml`.
+xspec.xmlcalabash.classpath doesn't affect anything other than using XML Calabash 3.
+xspec.basex.classpath is set in case it is needed for Schematron, but this causes issues for XQuery:
+- it means tests don't need to worry about setting it individually
 
-**NOTE:** You cannot specify Saxon options in the XML calabash 3 configuration file.
+Could remove `-Dxspec.basex.classpath="%BASEX_JAR%"` from `run-e2e-tests.cmd` and
+- force internal tests to define `<?xspec-test xspec.basex.classpath=%BASEX_JAR%?>` 
+- plus potentially split a test into multiple versions where it will test XQuery and Schematron and yoou want 1 with and 1 without BaseX.
 
-## Running with XML Calabash 3
 
-### Setting Saxon and XML Calabash 3 options
-This is done by specifying the options in the XML Calabash 3 configuration file. See the [XML Calabash 3 User Guide](https://docs.xmlcalabash.com/userguide/current/running.html#cli-configuration) for details.
+
+
+
+
+
 
