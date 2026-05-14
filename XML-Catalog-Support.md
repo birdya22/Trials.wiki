@@ -17,7 +17,7 @@ Using XML Catalogs with XSpec requires an XML Resolver. There are at least 2 imp
 
 The XML Resolver Project implementation is included in the XML Calabash 3 package and will be automatically used when using XML Calabash 3, except when testing XProc with Ant.
 
-In all other cases the Apache Commons XML Resolver must be used. In particular, it must be used when testing XProc with Ant.
+In all other cases, including when testing XProc with Ant, you must use the Apache Commons XML Resolver:
 
 `https://repo1.maven.org/maven2/xml-resolver/xml-resolver/1.2/xml-resolver-1.2.jar`
   
@@ -64,7 +64,7 @@ ant \
 There is no need to specify an XML resolver jar as it is included in the XML Calabash 3 package.
 
 ### Specify XML Catalog files for XML Calabash 3
-The location of the XML catalog can be provided using the XML Calabash 3 `--catalog` option. Each catalog file has to be specified in a separate `--catalog` option. An alternative is to define the catalog files in the XML Calabash 3 configuration file.
+The location of the XML catalog can be provided using the XML Calabash 3 `--catalog` option. Each catalog file has to be specified in a separate `--catalog` option. An alternative is to specify the location of the catalog files in the [XML Calabash 3 configuration file]( https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.catalog).
 
 NOTE: XML Calabash 3 will pick up the default catalog file in the directory XSpec is run from. By default this is `catalog.xml`.
 
@@ -112,7 +112,7 @@ export SAXON_CP=/path/to/saxon-he-12.9.jar:/path/to/xml-resolver-1.2.jar
 Note that the `SAXON_CP` delimiter is platform-dependent: `;` (Windows) and `:` (Linux/macOS).
 
 #### SAXON_HOME
-If you have installed XSpec by setting the `SAXON_HOME` environment variable, the XML Resolver jar should be placed in the same folder as the Saxon jar.
+If you have installed XSpec by setting the `SAXON_HOME` environment variable, the XML Resolver jar should be named `xml-resolver-1.2.jar` and placed in the same folder as the Saxon jar.
 
 ### Specifying XML Catalog files for `xspec.bat` and `xspec.sh`
 There are two ways to provide XSpec with the location of the XML Catalog files: a command line parameter `-catalog` or an environment variable `XML_CATALOG`.
