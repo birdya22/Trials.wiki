@@ -1,16 +1,16 @@
 _**NEW:**_ Updated first paragraph which adds more details about the error variables for XProc users who might not be familiar with XSLT.
 
 With `<x:scenario catch="yes">`, its descendant-or-self scenarios will catch dynamic errors when invoking the tested module. Error details are collected in `$x:result?err` as a map. The keys in the map are based on the error variables defined for the XSLT `catch` element, namely:
-- code
-- description
-- value
-- module
-- line-number
-- column-number
+- `code`
+- `description`
+- `value`
+- `module`
+- `line-number`
+- `column-number`
 
-For example, $x:result?err?code stores the code value.
+For example, `$x:result?err?code` stores the `code` value.
 
-If the tested module didn't throw an error, $x:result contains its return items intact as usual.
+If the tested module didn't throw an error, `$x:result` contains its return items intact as usual.
 
 
 
