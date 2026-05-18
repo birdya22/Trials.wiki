@@ -33,7 +33,19 @@ Could remove `-Dxspec.basex.classpath="%BASEX_JAR%"` from `run-e2e-tests.cmd` an
 
 
 
+WIP for configuration.
 
+| TYPE | SCRIPTS | ANT |
+| ---- | ------- | --- |
+| User XQuery Saxon |  | |
+| User XQuery BaseX | XQUERY_PROCESSOR and BASEX_JAR | xspec.xquery.processor and xspec.basex.classpath |
+| User Sch with XQS | BASEX_JAR | xspec.basex.classpath |
+| XSpec XQuery BaseX | N/A | xspec.xquery.processor=basex |
+| XSpec XQuery Saxon | N/A |  |
+| XSpec Sch XQS | BASEX_JAR | xspec.basex.classpath |
+| Bats XQuery BaseX | XQUERY_PROCESSOR and BASEX_JAR | xspec.xquery.processor and xspec.basex.classpath |
+| Bats XQuery Saxon |  |  |
+ 
 
 
 
