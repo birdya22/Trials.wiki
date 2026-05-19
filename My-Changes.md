@@ -7,8 +7,19 @@ _**NOTE:**_ New start of the page before `XProc 3` heading. I've removed the foc
 [BaseX](https://basex.org/) is an open source XML database engine and XPath/XQuery 4.0 processor. Running XSpec tests with BaseX can be done using xspec.bat/xspec.sh, Ant or an XProc 3 implementation.
 
 ## Running with `xspec.bat`/`xspec.sh`
+```
+        SET XQUERY_PROCESSOR=basex
+        SET BASEX_JAR=c:\path\to\basex.jar
+        xspec.bat -q tutorial\xquery-tutorial.xspec
+```
 
 ## Running with Ant
+
+```
+        -Dtest.type=q ^
+        -Dxspec.basex.classpath="%BASEX_JAR%" ^
+        -Dxspec.xquery.processor=basex ^
+```
 
 _**NOTE:**_ Updated intro with text from beginning.
 
