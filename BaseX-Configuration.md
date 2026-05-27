@@ -1,10 +1,13 @@
 # My notes on running with BaseX
 
+## New configuration Values
 | No. | TYPE | VALUE | DESCRIPTION |
 | --- | ---- | ----- | ----------- |
 | 1   | CLI  | XQUERY_PROCESSOR | Environment variable, only valid value is `basex`. Only relevant for CLI tests. |
 | 2   | CLI  | -processor | Command line option, only valid value is `basex`.  |
 | 3   | Ant  | xspec.xquery.processor | Property, only valid value is `basex`. |
+| 4   | XSpec | xquery-requires-saxon | `xspec-test` PI value used for those tests that will only run with Saxon |
+| 5   | Xspec | xquery-requires-basex | `xspec-test` PI value used for those tests that will only run with BaseX |
 
 ## Commands
 ### Run XQuery test with BaseX using CLI and an environment variable
@@ -39,7 +42,7 @@ test\end-to-end\generate-expected.cmd -Dcases.dir=basex-cases -Dxspec.xquery.pro
 
 **End-to-End** to run tests using BaseX with XQuery
 
-Note: `-Dxspec.basex.classpath="%BASEX_JAR%"` is set in `run-e2e-tests.xx`.
+Note: `-Dxspec.basex.classpath="%BASEX_JAR%"` is set in `run-e2e-tests.cmd/sh`.
 ```
 test\end-to-end\run-e2e-tests.cmd -Dxspec.xquery.processor=basex
 ```
@@ -47,7 +50,7 @@ NOTE: end-to-end coverage tests only work with XSLT so BaseX is not relevant
 
 **XSpec Tests**
 
-Note: `-Dxspec.basex.classpath="%BASEX_JAR%"` is set in `run-e2e-tests.xx`.
+Note: `-Dxspec.basex.classpath="%BASEX_JAR%"` is set in `run-e2e-tests.cmd/sh`.
 ```
 test\run-xspec-tests-ant.cmd -Dxspec.xquery.processor=basex
 ```
