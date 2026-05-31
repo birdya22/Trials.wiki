@@ -8,6 +8,7 @@ This affect XSLT code coverage.
 2. -TC command line option. [See](https://www.saxonica.com/documentation13/index.html#!using-xsl/commandline). This is in response to [Saxon #6507](https://saxonica.plan.io/issues/6507).
 3. A new vendor option has been added to the fn:transform function. Setting the option saxon:write-result-documents to true() changes the way the output of xsl:result-document instructions is handled. Instead of being returned in the result map returned by fn:transform, they are handled by the result document handler registered with the primary transformation, or the default result document handler otherwise: this has the effect of writing the secondary results directly to filestore. [See](https://www.saxonica.com/documentation13/index.html#!changes/extensions/12-13). This does work with SaxonJ-HE 13, but is it relevant for XSpec?
 4. The adaptive output method now does (fairly crude) indentation of maps and arrays if the indent serialization option is set. Previously maps and arrays were output without indentation. The adaptive serialization method has changed to output maps as {...} rather than map{...}. [See](https://www.saxonica.com/documentation13/index.html#!changes/serialization/12-13)
+5. In Saxon 13, map order is preserved whether or not XPath 4.0 features are enabled. [See](https://www.saxonica.com/documentation13/index.html#!expressions/primary/maps)
 
 ### Undocumented Changes (found by testing)
 A. Saxon 13 includes XML Resolver 6.0.23, compared to 5.3.3 in Saxon 12.9.   
@@ -24,8 +25,12 @@ B. Error XTTE0570 has a changed message
    - impact - causes `*-result.xml` compare checks to fail for `pseudo-array` and `pseudo-map` because the indentation is different
    - affected tests - `end-to-end/cases/report.xspec` (XSLT and XQuery), `end-to-end/cases/result-type-non-matches.xspec` (XSLT, XQuery and Schematron).
    - resolution - need to decide if indentation is required to be set. It affect what the user sees in the HTML report. There was no indentation in 12.9, and it doesn't look that good in 13.0. (Line 440 in report-sequence.xsl).
-   - other note - I'm also seeing the order of the map entries change in Saxon 13.0. I know V4 brings in ordered maps, and I'm wondering if that is happening in Saxon 13 without V4 enabled. Could probably do with a question to Saxonica.
    - other note - this may also be related to what I've seen from BaseX (need to check which tests). 
+5. Ordered maps
+   - impact - some XSpec tests may need to be adjusted to change the order of map entries output in x:expect.
+   - impact - the output order of map entries may be different between Saxon 12.9 and 13.
+   - affected tests - tbc
+   - resolution - tbd
 
 
 A. XML Resolver 6.0.23
