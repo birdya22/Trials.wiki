@@ -19,7 +19,13 @@ This affects quite a number of internal tests.
 
 
 ## Changes Needed in XSpec
-1. Textnode Line/Column numbers
+1. Text node Line/Column numbers
+   - impact - should mean text nodes have their own line/column number, giving better coverage, but needs more checking
+   - affected tests - around 38 tests in `end-to-end/cases-coverage`
+   - resolution
+     - all failing tests need to be individually checked
+     - hopefully more nodes will be 'hit' and the XSpec test can be updated accordingly
+     - any changes which are not text nodes having line/column numbers need more investigation
 2. TC command line option
    - impact - unknown, needs to be investigated to see if it is 'better' than the current process.
 3. fn:transform change   
