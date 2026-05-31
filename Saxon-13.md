@@ -11,9 +11,11 @@ This affect XSLT code coverage.
 5. In Saxon 13, map order is preserved whether or not XPath 4.0 features are enabled. [See](https://www.saxonica.com/documentation13/index.html#!expressions/primary/maps)
 
 ### Undocumented Changes (found by testing)
-A. Saxon 13 includes XML Resolver 6.0.23, compared to 5.3.3 in Saxon 12.9.   
+21. Saxon 13 includes XML Resolver 6.0.23, compared to 5.3.3 in Saxon 12.9.   
 This affects quite a number of internal tests.
-B. Error XTTE0570 has a changed message
+22. Error XTTE0570 has a changed message
+23. A new warning message is output: `Warning at char xx in xsl:sequence/@select on line xx column xx of *-compiled.xsl:
+  SXWN9027  Evaluation will always fail: there is no context item` 
 
 
 ## Changes Needed in XSpec
@@ -32,8 +34,9 @@ B. Error XTTE0570 has a changed message
    - affected tests - tbc
    - resolution - tbd
 
+**Undocumented changes**
 
-A. XML Resolver 6.0.23
+21. XML Resolver 6.0.23
    - impact - causes errors when resources are not found (Saxon 12.9 silently ignored resources not found).
    - affected tests - 
    - resolution
@@ -44,11 +47,19 @@ A. XML Resolver 6.0.23
    - resolution - change all tests that have `query="http://www.functx.com"` to something better (tbd).
 
 
-B. Error message for XTTE0570
+22. Error message for XTTE0570
    - impact - causes an error when a XSpec test expects a specific message value. Change is in `net/sf/saxon/expr/parser/RoleDiagnostic.java.`
    - affected tests - xspec-name.xspec
    - resolution
      - if the test needs to confirm as much of the message as it does, then have 2 tests, 12.9 and 13.0
      - if the test can check a smaller part of the message then do that
      - if checking the message is not really needed, remove the `x:expect`
+
+
+23. Warning SXWN9027
+   - impact - this causes a lot of Bats tests to fail because it add extra lines into the output, meaning that `call :verify_line  ` checks fail
+   - affected tests - lots, list tbs
+   - resolution
+     - it is the code starting at line 90 of `compiler\xslt\compile\compile-expect.xsl` that causes the warning to be output
+     - rather than just fix the Bats tests, given that the warning message says that the generated code will always fail if it is run, should it be there in the first place
 
