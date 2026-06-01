@@ -45,27 +45,30 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
 **Undocumented changes**
 
 21. XML Resolver 6.0.23
-   - impact: causes errors when resources are not found (Saxon 12.9 silently ignored resources not found).
+   - impact 1: causes errors when resources are not found (Saxon 12.9 silently ignored resources not found).
    - affected tests: tbs 
+   - analysis: is there a need for a test where a resource is not found. The test wasn't having any effect prior to Saxon 13.0.
    - resolution
-     - remove the reference to the resource that isn't found. 
+     - remove the reference to the resource that isn't found in `catalog\01\example.xml`.  
      - if a test is required for a resource that isn't found create specific tests for Saxon 12.9 and 13.
-   - impact: some XQuery tests have `query="http://www.functx.com"` and this now resolves to a valid website hosting a HTML web page. Saxon complains this is not a XQuery module. (I've no idea what actually happened in Saxon 12.9).
-   - affected tests: 
+   - impact 2: some XQuery tests have `query="http://www.functx.com"` and this now resolves to a valid website `https://www.datypic.com/functx/` hosting a HTML web page. Saxon complains this is not a XQuery module. (I've no idea what actually happened in Saxon 12.9).
+   - affected tests: see list below which include 'datypic'.
    - resolution: change all tests that have `query="http://www.functx.com"` to something better (tbd).
-22. Error message for XTTE0570
+22. Changed message for XTTE0570
    - impact: causes an error when a XSpec test expects a specific message value. Change is in `net/sf/saxon/expr/parser/RoleDiagnostic.java.`
    - affected tests: xspec-name.xspec
    - resolution
-     - if the test needs to confirm as much of the message as it does, then have 2 tests, 12.9 and 13.0
+     - if the test needs to confirm as much of the message as it does, then have 2 tests, for 12.9 and 13.0
      - if the test can check a smaller part of the message then do that
      - if checking the message is not really needed, remove the `x:expect`
 23. Warning SXWN9027
    - impact: this causes a lot of Bats tests to fail because it add extra lines into the output, meaning that `call :verify_line  ` checks fail
-   - affected tests: lots, list tbs
+   - impact: it will also be visible to users.
+   - affected tests: see the list below.
+   - analysis: I haven't found any documentation relating to this.
    - resolution
      - it is the code starting at line 90 of `compiler\xslt\compile\compile-expect.xsl` that causes the warning to be output
-     - rather than just fix the Bats tests, given that the warning message says that the generated code will always fail if it is run, should it be there in the first place
+     - rather than just fix the Bats tests, given that the warning message says that the generated code will always fail if it is run, the code needs revising to remove the warning.
 24. `xs:dateTime` appears as instance of `xs:dateTimeStamp`
    - impact: HTML report contains `xs:dateTimeStamp` rather than expected `xs:dateTime
    - affected tests: `end-to-end\cases\issue-153.xspec`
@@ -73,3 +76,47 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
      - the XSpec code doing the work is in `common/report-sequence.xsl` function `rep:atom-type-UQName` and the first `xsl:when` is true in Saxon 13.0.
       - I've tried a simple non-Xspec test trying to reproduce this and can't.
       - Needs more work to understand what is happening, or accept the change and have 2 tests, one for Saxon 12.9 and one for Saxon 13.0. 
+
+
+### List of failing Bats test, with the reason at the end.
+The numbers are the 'CASE' number from the 4.0.1 release.
+ 12: "XSPEC_HOME" - SXWN9027   
+ 15: "cd to bin dir and run CLI from there using implicit XSPEC_HOME #1568" - SXWN9027   
+ 24: "invoking xspec without TEST_DIR set externally (Schematron)" - SXWN9027   
+ 27: "CLI -e with some failures (Schematron)" - SXWN9027   
+ 30: "CLI -e with no failures (XQuery)" - XML Resolver datypic   
+ 31: "CLI -e with no failures (Schematron)" - SXWN9027   
+ 33: "invoking xspec with -j option generates message with JUnit report location and creates report files" - SXWN9027   
+ 34: "invoking xspec that passes a non xs:boolean does not raise a warning #46" - SXWN9027   
+ 63: "invoking xspec with path containing special chars (#84 #119 #202 #716) runs and loads doc (#610) successfully and generates HTML report file (Schematron)" - SXWN9027   
+ 64: "invoking xspec with Schematron XSLT provided externally uses provided XSLT for Schematron compile (CLI)" - SXWN9027   
+ 67: "invoking xspec with TEST_DIR creates files in TEST_DIR (XSLT)" - SXWN9027   
+ 69: "invoking xspec with TEST_DIR creates files in TEST_DIR (XQuery)" - XML Resolver datypic   
+ 70: "invoking xspec with TEST_DIR creates files in TEST_DIR (Schematron)" - SXWN9027   
+ 75: "Ant with minimum properties (XQuery)" - XML Resolver datypic   
+ 79: "Ant with catalog file path (XSLT)" - SXWN9027 and XML Resolver   
+ 80: "Ant with catalog file path (XQuery)" - XML Resolver   
+ 81: "Ant with catalog file path (Schematron)" - SXWN9027 and XML Resolver   
+ 84: "Ant with catalog file URI (XSLT)" - SXWN9027 and XML Resolver   
+ 85: "Ant with catalog file URI (XQuery)" - XML resolver   
+ 86: "Ant with catalog file URI (Schematron)" - SXWN9027 and XML Resolver   
+ 93: "Ant verbose test.type (XQuery)" - XML Resolver datypic   
+ 96: "CLI with -catalog file path (XSLT)" - SXWN9027 and XML Resolver   
+ 97: "CLI with -catalog file path (XQuery)" XML Resolver   
+ 98: "CLI with -catalog file path (Schematron)" - SXWN9027 and XML Resolver   
+101: "CLI with -catalog file URI (XSLT)" - SXWN9027 and XML Resolver   
+102: "CLI with -catalog file URI (XQuery)" - XML Resolver   
+103: "CLI with -catalog file URI (Schematron)" - SXWN9027 and XML Resolver   
+106: "CLI with XML_CATALOG file path (XSLT)" - SXWN9027 and XML Resolver   
+107: "CLI with XML_CATALOG file path (XQuery)" - XML Resolver   
+108: "CLI with XML_CATALOG file path (Schematron)" - SXWN9027 and XML Resolver   
+110: "CLI with XML_CATALOG file URI (XSLT)" - SXWN9027 and XML Resolver   
+111: "CLI with XML_CATALOG file URI (XQuery)" - XML Resolver   
+112: "CLI with XML_CATALOG file URI (Schematron)" - SXWN9027 and XML Resolver   
+149: "XSLT selecting nodes without context should be error (Ant) #423" - SXWN9027   
+150: "XSLT selecting nodes without context should be error (CLI) #423" - SXWN9027   
+151: "XSLT selecting nodes without context should be error (CLI -c) #423" - SXWN9027   
+153: "Default @xquery-version" - XML Resolver datypic   
+174: "Deprecated Saxon version" - SXWN9027   
+188: "Override ID generation (XQuery)" - XML Resolver datypic   
+
