@@ -46,8 +46,10 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
 
 21. XML Resolver 6.0.23
    - impact 1: causes errors when resources are not found (Saxon 12.9 silently ignored resources not found).
-   - affected tests: tbs 
+   - affected tests: tbs
+   - analysis: I'm not sure whether it is the new XML Resolver or changes in Saxon which have caused this. To try and clarify I suggest raising an issue on Saxonica to ask. 
    - analysis: is there a need for a test where a resource is not found. The test wasn't having any effect prior to Saxon 13.0.
+   - analysis: there is a XSpec change related to XML Resolver, #2090.
    - resolution
      - remove the reference to the resource that isn't found in `catalog\01\example.xml`.  
      - if a test is required for a resource that isn't found create specific tests for Saxon 12.9 and 13.
