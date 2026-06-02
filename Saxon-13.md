@@ -1,6 +1,7 @@
 # Saxon 13 Release
 
-The following lists the effect of using Saxon 13.0 with XSpec.
+The following lists the details of my investigation into the effect of using Saxon 13.0 with XSpec.
+- [XSpec User View](#xspec-user-view) 
 - [Saxon Documented Changes](#saxon-documented-changes)
 - [Saxon Undocumented Changes (found by testing)](#saxon-undocumented-changes-found-by-testing)
 - [Impact on XSpec for Saxon Documented Changes](#impact-on-xspec-of-saxon-documented-changes)
@@ -14,6 +15,13 @@ I am likely to update this comment, and am fine with other people doing it as we
 
 I've done this for Saxon-HE and so I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
 
+## XSpec User View
+This is what I think XSpec users will probably encounter if they use Saxon 13.0 with XSpec as it is currently released (v4.0).
+- Warning message `SXWN9027  Evaluation will always fail: there is no context item` will occur quite frequently. 
+- If the HTML report has failures that show `pseudo-array` or `pseudo-map` these will be indented as opposed to on a single line.
+- If users rely on the order of map entries their tests will probably fail due to map entries being in a different order.
+- Code coverage reports will be different.
+**NOTE:** in a future version of XSpec which supports Saxon 13.0 the above differences may change. 
 
 ## Saxon Documented Changes
 1. Line and column numbering is now maintained for text nodes as well as element nodes. [See Change History](https://www.saxonica.com/documentation13/index.html#!changes/sourcedocs/12-13). 
@@ -122,6 +130,7 @@ I've done this for Saxon-HE and so I've ignored everything that is explicitly fo
 
 ### List of failing Bats test, with the reason at the end.
 The numbers are the 'CASE' number from the 4.0.1 release.
+
  12: "XSPEC_HOME" - SXWN9027   
  15: "cd to bin dir and run CLI from there using implicit XSPEC_HOME #1568" - SXWN9027   
  24: "invoking xspec without TEST_DIR set externally (Schematron)" - SXWN9027   
