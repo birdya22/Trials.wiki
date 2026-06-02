@@ -44,8 +44,10 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
    - affected tests: end-to-end/cases/report.xspec (XSLT and XQuery)
    - analysis:
      - For `map:keys`, Saxon 12.9 says `Returns the set of keys found in an input map, in arbitrary order.` While the order may be arbitrary it was consistent, otherwise internal XSpec 'map' tests would fail randomly
-     - Separate test will be needed for Saxon 12.9 and Saxon 13.0 
-   - option: Create separate tests for the different Saxon versions
+     - For the affected test, separate versions will be needed for Saxon 12.9 and Saxon 13.0 
+   - option: 
+     - Create separate tests for the different Saxon versions or
+     - Does XSpec need to test the ordering of maps? If not change the affected test to only have 1 entry (it will work for both version). 
 
 **Undocumented changes**
 
