@@ -22,6 +22,7 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
 1. Text node Line/Column numbers
    - impact: this should mean text nodes have their own line/column number, giving better coverage
    - affected tests: 38 tests in `end-to-end/cases-coverage`, but some could be due to other tracing changes
+   - analysis: a quick look at some tests show the some XSLT elements are no longer traced (more work is needed)
    - suggestion:
      - all failing tests need to be individually checked
      - hopefully more nodes will be 'hit' and the XSpec test can be updated accordingly
@@ -102,7 +103,9 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
    - impact: the test for version less than 13 fails
    - affected tests: version-utis.xspec
    - option: needs updating when Saxon 13 is supported
-
+24. XPTY0004  In {. ge 1}: cannot compare xs:untypedAtomic to xs:integer
+   - impact: catch_stylesheet.xspec fails with an error
+   - option: still needs investigating
 
 
 ### List of failing Bats test, with the reason at the end.
