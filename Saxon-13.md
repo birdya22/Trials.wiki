@@ -1,12 +1,12 @@
 # Saxon 13 Release
 
 The following lists the effect of using Saxon 13.0 with XSpec.
-- Saxon Documented Changes
-- Saxon Undocumented Changes (found by testing)
-- impact on XSpec for Saxon Documented Changes
-- impact on XSpec for Saxon Undocumented Changes
-- failing tests not covered previously
-- list of Bats failing tests, and why
+- [Saxon Documented Changes](#saxon-documented-changes)
+- [Saxon Undocumented Changes (found by testing)](#saxon-undocumented-changes-found-by-testing)
+- [Impact on XSpec for Saxon Documented Changes](#impact-on-xspec-of-saxon-documented-changes)
+- [Impact on XSpec for Saxon Undocumented Changes](#impact-on-xspec-of-saxon-undocumented-changes)
+- [Failing tests not covered previously](#other-failing-tests)
+- [List of Bats failing tests, and why](#list-of-failing-bats-test-with-the-reason-at-the-end)
 
 I've started numbered at different values to allow new entries to be added if needed. 
 
