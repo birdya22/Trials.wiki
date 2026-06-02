@@ -56,8 +56,8 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
    - impact 1: causes errors when resources are not found (Saxon 12.9 silently ignored resources not found).
    - affected tests: see list below where is says 'XML Resolver' but not 'datypic'. Note tests run with XML Calabash 3 (3.0.47 uses XML resolver 6.0.21) are not affected
    - analysis:
-     - running XQuery with BaseX, with Saxon 13.0 for XSpec processing causes BaseX to use the Saxon 13.0 delivered XML Resolver version. The [BaseX documentation](https://docs.basex.org/main/Catalog_Resolver) says 'As an alternative, Norman Walsh’s enhanced [XML Resolver](https://xmlresolver.org/) is utilized if it is found in the classpath.' Because Saxon 13.0 automatically loads its XML Resolver it is used when running BaseX (I don't know what happens with Saxon 12.9).  
-     - this seems to be a change in Saxon which causes this because running with XML Calabash 3, or Base X doesn't cause the error
+     - with Saxon 13.0, running XQuery with BaseX causes BaseX to use the Saxon 13.0 delivered XML Resolver version. The [BaseX documentation](https://docs.basex.org/main/Catalog_Resolver) says 'As an alternative, Norman Walsh’s enhanced [XML Resolver](https://xmlresolver.org/) is utilized if it is found in the classpath.' Because Saxon 13.0 automatically loads its XML Resolver it is used when running BaseX (I don't know what happens with Saxon 12.9). The XQuery tests run successfully with BaseX. 
+     - this seems to be a change in Saxon which causes this because running with XML Calabash 3, or Base X (for XQuery tests) doesn't cause the error
      - but, is there a need for a test where a resource is not found. The affected tests don't care that the resource wasn't found
      - there is a XSpec change related to XML Resolver, #2090.
    - option:
@@ -92,6 +92,17 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
      - the XSpec code doing the work is in `common/report-sequence.xsl` function `rep:atom-type-UQName` and the first `xsl:when` is true in Saxon 13.0.
       - I've tried a simple non-Xspec test trying to reproduce this and can't.
       - Needs more work to understand what is happening, or accept the change and have 2 tests, one for Saxon 12.9 and one for Saxon 13.0. 
+22. `xs:decimal('12')` appears as `12.0` with Saxon 12.9 and `12` with Saxon 13.0
+   - impact: the comparison of `*-result.xml` failed
+   - affected tests: `end-to-end\cases\xslt2.xspec` which imports `xslt1.xspec`
+   - analysis
+      - I've tried a simple non-Xspec test trying to reproduce this and can't.
+      - Needs more work to understand what is happening, or accept the change and have 2 tests, one for Saxon 12.9 and one for Saxon 13.0. 
+23. Test that doesn't recognize 13 as a valid Saxon version
+   - impact: the test for version less than 13 fails
+   - affected tests: version-utis.xspec
+   - option: needs updating when Saxon 13 is supported
+
 
 
 ### List of failing Bats test, with the reason at the end.
