@@ -37,8 +37,9 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
    - affected tests: `end-to-end/cases/report.xspec` (XSLT and XQuery), `end-to-end/cases/result-type-non-matches.xspec` (XSLT, XQuery and Schematron)
    - analysis:
      - indentation is enabled in `src/common/report-sequence.xsl`, line 440 but had no effect in Saxon 12.9
-     - with indentation enabled the output is different between Saxon 12.9 and 13.0 which would mean having separate tests for each version, adding an additional 5 tests 
-   - suggestion: turn indentation off, leaving the tests as they are. It does mean users won't see the benefit of indentation 
+     - with indentation enabled, the output is different between Saxon 12.9 and 13.0 which would mean having separate tests for each version, adding an additional 5 tests
+     - BaseX also supports 'adaptive indentation' and it is different to the way Saxon 13 displays it
+   - suggestion: turn indentation off, leaving the tests as they are and not having to have 3 sets of tests (Saxon 12.9, Saxon 13.0, BaseX (for XQuery)). It does mean users won't see the benefit of indentation 
 4. Ordered maps
    - impact: the output order of map entries may (and probably will) be different between Saxon 12.9 and 13.0
    - affected tests: end-to-end/cases/report.xspec (XSLT and XQuery)
