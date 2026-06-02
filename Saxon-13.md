@@ -1,78 +1,87 @@
 # Saxon 13 Release
 
-This lists changes in Saxon which may affect XSpec.
+The following lists changes between Saxon 12.9 and 13.0 that I have discovered and the impact, and suggested options, for XSpec. I am likely to update this comment, and am fine with other people doing it as well.
 
-## Changes Affecting XSpec
+## Changes which affect XSpec
 ### Documented Changes
 I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
-1. Line and column numbering is now maintained for text nodes as well as element nodes. [See](https://www.saxonica.com/documentation13/index.html#!changes/sourcedocs/12-13). 
-2. -TC command line option. [See](https://www.saxonica.com/documentation13/index.html#!using-xsl/commandline). This is in response to [Saxon #6507](https://saxonica.plan.io/issues/6507).
-3. A new vendor option has been added to the fn:transform function. Setting the option saxon:write-result-documents to true() changes the way the output of xsl:result-document instructions is handled. Instead of being returned in the result map returned by fn:transform, they are handled by the result document handler registered with the primary transformation, or the default result document handler otherwise: this has the effect of writing the secondary results directly to filestore. [See](https://www.saxonica.com/documentation13/index.html#!changes/extensions/12-13). This does work with SaxonJ-HE 13, but is it relevant for XSpec?
-4. The adaptive output method now does (fairly crude) indentation of maps and arrays if the indent serialization option is set. Previously maps and arrays were output without indentation. The adaptive serialization method has changed to output maps as {...} rather than map{...}. [See](https://www.saxonica.com/documentation13/index.html#!changes/serialization/12-13)
-5. In Saxon 13, map order is preserved whether or not XPath 4.0 features are enabled. [See](https://www.saxonica.com/documentation13/index.html#!expressions/primary/maps)
+1. Line and column numbering is now maintained for text nodes as well as element nodes. [See Change History](https://www.saxonica.com/documentation13/index.html#!changes/sourcedocs/12-13). 
+2. -TC command line option. [See XSLT Command Line](https://www.saxonica.com/documentation13/index.html#!using-xsl/commandline). This is in response to [Saxon #6507](https://saxonica.plan.io/issues/6507).
+3. The adaptive output method now does (fairly crude) indentation of maps and arrays if the indent serialization option is set. Previously maps and arrays were output without indentation. The adaptive serialization method has changed to output maps as {...} rather than map{...}. [See Change History](https://www.saxonica.com/documentation13/index.html#!changes/serialization/12-13)
+4. In Saxon 13, map order is preserved whether or not XPath 4.0 features are enabled. [See XPath Syntax, Primary Expressions, Maps](https://www.saxonica.com/documentation13/index.html#!expressions/primary/maps)
 
 ### Undocumented Changes (found by testing)
-21. Saxon 13 includes XML Resolver 6.0.23, compared to 5.3.3 in Saxon 12.9.   
-22. Error XTTE0570 has a changed message
-23. A new warning message is output: `Warning at char xx in xsl:sequence/@select on line xx column xx of *-compiled.xsl:
+11. Saxon 13 includes XML Resolver 6.0.23, compared to 5.3.3 in Saxon 12.9 [See Jar files included in the product](https://www.saxonica.com/documentation13/index.html#!about/installationjava/jarfiles).   
+12. Error XTTE0570 has a changed message.
+13. A new warning message is output: `Warning at char xx in xsl:sequence/@select on line xx column xx of *-compiled.xsl:
   SXWN9027  Evaluation will always fail: there is no context item` 
-24. `xs:dateTime` appears as instance of `xs:dateTimeStamp`
 
 
 ## Changes Needed in XSpec
 ### Documented Changes
 1. Text node Line/Column numbers
-   - impact: should mean text nodes have their own line/column number, giving better coverage, but needs more checking
-   - affected tests: around 38 tests in `end-to-end/cases-coverage`
-   - resolution:
+   - impact: this should mean text nodes have their own line/column number, giving better coverage
+   - affected tests: 38 tests in `end-to-end/cases-coverage`, but some could be due to other tracing changes
+   - suggestion:
      - all failing tests need to be individually checked
      - hopefully more nodes will be 'hit' and the XSpec test can be updated accordingly
      - any changes which are not text nodes having line/column numbers need more investigation
-2. TC command line option
-   - impact: unknown, needs to be investigated to see if it is 'better' than the current process.
-3. fn:transform change   
-4. serialization adaptive indentation
-   - impact: causes `*-result.xml` compare checks to fail for `pseudo-array` and `pseudo-map` because the indentation is different
-   - affected tests: `end-to-end/cases/report.xspec` (XSLT and XQuery), `end-to-end/cases/result-type-non-matches.xspec` (XSLT, XQuery and Schematron).
-   - resolution: need to decide if indentation is required to be set. It affects what the user sees in the HTML report. There was no indentation in 12.9, and it doesn't look that good in 13.0. (Line 440 in report-sequence.xsl).
-   - other note - this may also be related to what I've seen from BaseX (need to check which tests). 
-5. Ordered maps
-   - impact: the output order of map entries may be different between Saxon 12.9 and 13.0.
-   - impact: can a map be created that produces the same output in Saxon 12.9 and 13.0 so, or will 2 separate tests be needed.
-   - affected tests: tbc
-   - resolution: tbd
+2. -TC command line option
+   - impact: could be used to replace the current code coverage mechanism
+   - analysis
+     - the code says it only operates on a line basis, not nodes within a line, meaning that it is not a direct replacement
+     - if does list all the lines which could be hit, meaning that if a line is not included in the output it is always 'unknown'
+     - needs more investigation
+3. serialization adaptive indentation
+   - impact: causes `*-result.xml` compare checks to fail for `pseudo-array` and `pseudo-map` because the indentation is different in the HTML report
+   - affected tests: `end-to-end/cases/report.xspec` (XSLT and XQuery), `end-to-end/cases/result-type-non-matches.xspec` (XSLT, XQuery and Schematron)
+   - analysis:
+     - indentation is enabled in `src/common/report-sequence.xsl`, line 440 but had no effect in Saxon 12.9
+     - with indentation enabled the output is different between Saxon 12.9 and 13.0 which would mean having separate tests for each version, adding an additional 5 tests 
+   - suggestion: turn indentation off, leaving the tests as they are. It does mean users won't see the benefit of indentation 
+4. Ordered maps
+   - impact: the output order of map entries may (and probably will) be different between Saxon 12.9 and 13.0
+   - affected tests: end-to-end/cases/report.xspec (XSLT and XQuery)
+   - analysis:
+     - For `map:keys`, Saxon 12.9 says `Returns the set of keys found in an input map, in arbitrary order.` While the order may be arbitrary it was consistent, otherwise internal XSpec 'map' tests would fail randomly
+     - Separate test will be needed for Saxon 12.9 and Saxon 13.0 
+   - option: Create separate tests for the different Saxon versions
 
 **Undocumented changes**
 
-21. XML Resolver 6.0.23
+11. XML Resolver 6.0.23
    - impact 1: causes errors when resources are not found (Saxon 12.9 silently ignored resources not found).
-   - affected tests: tbs
+   - affected tests: see list below where is says 'XML Resolver' but not 'datypic'
    - analysis: I'm not sure whether it is the new XML Resolver or changes in Saxon which have caused this. To try and clarify I suggest raising an issue on Saxonica to ask. 
    - analysis: is there a need for a test where a resource is not found. The test wasn't having any effect prior to Saxon 13.0.
    - analysis: there is a XSpec change related to XML Resolver, #2090.
-   - resolution
+   - options:
      - remove the reference to the resource that isn't found in `catalog\01\example.xml`.  
-     - if a test is required for a resource that isn't found create specific tests for Saxon 12.9 and 13.
+     - if a test is required for a resource that isn't found create specific tests for Saxon 12.9 and 13.0
    - impact 2: some XQuery tests have `query="http://www.functx.com"` and this now resolves to a valid website `https://www.datypic.com/functx/` hosting a HTML web page. Saxon complains this is not a XQuery module. (I've no idea what actually happened in Saxon 12.9).
    - affected tests: see list below which include 'datypic'.
    - resolution: change all tests that have `query="http://www.functx.com"` to something better (tbd).
-22. Changed message for XTTE0570
-   - impact: causes an error when a XSpec test expects a specific message value. Change is in `net/sf/saxon/expr/parser/RoleDiagnostic.java.`
+12. Changed message for XTTE0570
+   - impact: causes an error when a XSpec test expects a specific message value.
    - affected tests: xspec-name.xspec
-   - resolution
+   - analysis: Change is in `net/sf/saxon/expr/parser/RoleDiagnostic.java.`
+   - option:
      - if the test needs to confirm as much of the message as it does, then have 2 tests, for 12.9 and 13.0
      - if the test can check a smaller part of the message then do that
      - if checking the message is not really needed, remove the `x:expect`
-23. Warning SXWN9027
+13. Warning SXWN9027
    - impact: this causes a lot of Bats tests to fail because it add extra lines into the output, meaning that `call :verify_line  ` checks fail
    - impact: it will also be visible to users.
-   - affected tests: see the list below.
-   - analysis: I haven't found any documentation relating to this.
-   - resolution
-     - it is the code starting at line 90 of `compiler\xslt\compile\compile-expect.xsl` that causes the warning to be output
-     - rather than just fix the Bats tests, given that the warning message says that the generated code will always fail if it is run, the code needs revising to remove the warning.
-24. `xs:dateTime` appears as instance of `xs:dateTimeStamp`
-   - impact: HTML report contains `xs:dateTimeStamp` rather than expected `xs:dateTime
+   - affected tests: see the list below where it says 'SXWN9027'.
+   - analysis:
+     - I haven't found any documentation relating to this. It would appear to affect a lot of XSpec tests
+     - the code starting at line 90 of `compiler\xslt\compile\compile-expect.xsl` causes the warning to be output (there may be other locations as well)
+   - option:
+     - given that the warning message says that the generated code will always fail if it is run, the code needs revising to remove the warning.
+
+## Other Failing Tests
+21. `xs:dateTime` appears as instance of `xs:dateTimeStamp` in HTML Report
+   - impact: HTML report contains `xs:dateTimeStamp` rather than expected `xs:dateTime`
    - affected tests: `end-to-end\cases\issue-153.xspec`
    - analysis:
      - the XSpec code doing the work is in `common/report-sequence.xsl` function `rep:atom-type-UQName` and the first `xsl:when` is true in Saxon 13.0.
