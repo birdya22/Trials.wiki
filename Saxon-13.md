@@ -54,16 +54,18 @@ I've ignored everything that is explicitly for XPath, XQuery, XSLT V4.
 
 11. XML Resolver 6.0.23
    - impact 1: causes errors when resources are not found (Saxon 12.9 silently ignored resources not found).
-   - affected tests: see list below where is says 'XML Resolver' but not 'datypic'
-   - analysis: I'm not sure whether it is the new XML Resolver or changes in Saxon which have caused this. To try and clarify I suggest raising an issue on Saxonica to ask. 
-   - analysis: is there a need for a test where a resource is not found. The test wasn't having any effect prior to Saxon 13.0.
-   - analysis: there is a XSpec change related to XML Resolver, #2090.
-   - options:
+   - affected tests: see list below where is says 'XML Resolver' but not 'datypic'. Note tests run with XML Calabash 3 (3.0.47 uses XML resolver 6.0.21) are not affected
+   - analysis:
+     - running XQuery with BaseX, with Saxon 13.0 for XSpec processing causes BaseX to use the Saxon 13.0 delivered XML Resolver version. The [BaseX documentation](https://docs.basex.org/main/Catalog_Resolver) says 'As an alternative, Norman Walsh’s enhanced [XML Resolver](https://xmlresolver.org/) is utilized if it is found in the classpath.' Because Saxon 13.0 automatically loads its XML Resolver it is used when running BaseX (I don't know what happens with Saxon 12.9).  
+     - this seems to be a change in Saxon which causes this because running with XML Calabash 3, or Base X doesn't cause the error
+     - but, is there a need for a test where a resource is not found. The affected tests don't care that the resource wasn't found
+     - there is a XSpec change related to XML Resolver, #2090.
+   - option:
      - remove the reference to the resource that isn't found in `catalog\01\example.xml`.  
-     - if a test is required for a resource that isn't found create specific tests for Saxon 12.9 and 13.0
+     - or, if a test is required for a resource that isn't found create specific tests for the different options, which include Saxon and BaseX
    - impact 2: some XQuery tests have `query="http://www.functx.com"` and this now resolves to a valid website `https://www.datypic.com/functx/` hosting a HTML web page. Saxon complains this is not a XQuery module. (I've no idea what actually happened in Saxon 12.9).
    - affected tests: see list below which include 'datypic'.
-   - resolution: change all tests that have `query="http://www.functx.com"` to something better (tbd).
+   - resolution: change all tests that have `query="http://www.functx.com"` to something better.
 12. Changed message for XTTE0570
    - impact: causes an error when a XSpec test expects a specific message value.
    - affected tests: xspec-name.xspec
