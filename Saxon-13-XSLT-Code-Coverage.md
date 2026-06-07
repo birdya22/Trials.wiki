@@ -1,4 +1,11 @@
-Notes on changes from Saxon 12.9 to Saxon 13.0 in the standard `-T` XSpec trace output, using the XSpec coverage tests.
+# Existing XSpec Issues
+
+## 2131 https://github.com/xspec/xspec/issues/2131
+
+
+
+
+# Notes on changes from Saxon 12.9 to Saxon 13.0 in the standard `-T` XSpec trace output, using the XSpec coverage tests.
 
 ## xsl:analyze-string - no change
 ## xsl:apply-imports - no change
