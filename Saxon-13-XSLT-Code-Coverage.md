@@ -57,12 +57,48 @@ Need to understand more.
 ## xsl:fork
 No longer traced on the node, but traced on a descendant.
 
-## xsl:Sequence
-Not traced in xsl:evaluate
+## xsl:evaluate
+40/1/0 to 38/2/1. 
+`xsl:sequence` goes from hit to unknown (not traced in 13.0).
+'xsl:value-of` goes from hit to missed (not traced in 13.0). 
+
+## xsl:fallback
+19/7/8 to 18/8/8
+'xsl:value-of` goes from hit to missed (not traced in 13.0). 
+
+## xsl:fork
+9/0/0 to 8/1/0
+`xsl:fork` goes from hit to missed. Is traced on grandchild (child is untraced `xsl:sequence`).
+Rule change to Use Descendant Data.
+
+## xsl:if
+9/2/2 to 10/2/1
+text() node goes from unknown to hit (is now traced) 
+
+## xsl:merge
+25/9/1 to 17/18/0
+`xsl:merge` no longer traced on the node, but traced on a descendant.
+This make nearly all the descendants go from hit to missed.
+Rule change needs some thought.
+`xsl:variable` goes from hit to missed (twice). No longer traced on the node, but traced on a descendant.
+
+## xsl:next-match
+19/0/0 to 17/2/0
+`xsl:next-match` goes from hit to missed. No longer traced on the node, but traced on a descendant.
+`xsl:with-param` goes from hit to missed. Current Rule of Use Parent Status causes this because parent is not hit.
+
+## xsl:sequence
+`xsl:evaluate` not traced in 13.0. traced in 12.9. 
 
 ## xsl:value-of
-Not traced in xsl:evaluate
-Not traced in xsl:fallback (-TC doesn't include the line either)
+8/0/0 to 7/1/0
+`xsl:value-of` goes from hit to missed. Looks like traced on descendant. No attributes and sequence constructor.
+Others:
+`xsl:evaluate` traced on first child in 13.0. On node in 12.9. No attributes and sequence constructor.
+`xsl:fallback` not traced in 13.0. No attributes and sequence constructor.
 
+Rule change to Use Descendant Data if no `@select' attribute and retain Use Trace Data otherwise.
 
+## xsl:variable
+See xsl:merge
 
