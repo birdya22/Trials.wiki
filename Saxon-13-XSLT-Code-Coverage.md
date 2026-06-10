@@ -28,97 +28,100 @@ See issue.
 
 # Notes on changes from Saxon 12.9 to Saxon 13.0 in the standard `-T` XSpec trace output, using the XSpec coverage tests.
 ## xsl:apply-imports
-`xsl-apply-imports-01.xsl` - traced on node with no children
-`xsl-with-param-01.xsl` - traced on child with child node
-`non-xsl-top-level-element-01.xsl` - traced on node with no children
-Need to add a test case in `xsl:apply-imports` with child nodes.
-Rule need to differentiate between children/no children.
+`xsl-apply-imports-01.xsl` - traced on node with no children   
+`xsl-with-param-01.xsl` - traced on child with child node   
+`non-xsl-top-level-element-01.xsl` - traced on node with no children   
+Need to add a test case in `xsl:apply-imports` with child nodes.   
+Rule need to differentiate between children/no children.   
  
 
 ## xsl:choose
-`xsl-choose-01.xsl` coverage goes from 23/20/18 hit/missed/unknown to 14/29/18 between 12.9 and 13.0. There are 9 `xsl:choose` elements in `xsl-choose-01.xsl`. They are all a child of a literal element.
-`xsl-variable-01.xsl` has 1 `xsl:choose` that is traced on the first child. Child of `xsl:template` following `xsl:variable`.
-12.9 - traced on the node
-13.0 - traced on the first child
+`xsl-choose-01.xsl` coverage goes from 23/20/18 hit/missed/unknown to 14/29/18 between 12.9 and 13.0. There are 9 `xsl:choose` elements in `xsl-choose-01.xsl`. They are all a child of a literal element.   
+`xsl-variable-01.xsl` has 1 `xsl:choose` that is traced on the first child. Child of `xsl:template` following `xsl:variable`.   
+12.9 - traced on the node   
+13.0 - traced on the first child   
 
-BUT, some  `xsl:choose` are traced
-`coverage_by-child-nodes.xsl` has 2. Both child of `xsl:template`.
-`external_issue-2071-call-function-coverage.xsl` has 1. Child of `xsl:function`, follows `xsl:param`.
-`issue-1917-choose-first.xsl` has 1. Child of `xsl:function`, follows `xsl:param`.
-`issue-1917-variable-first.xsl` has 1. Child of `xsl:function`, follows `xsl:param`.
-`xsl-param-02.xsl` has 2. Both child of `xsl:param`, follows literal element,
+BUT, some  `xsl:choose` are traced   
+`coverage_by-child-nodes.xsl` has 2. Both child of `xsl:template`. Both 1 `xsl:when` and 1 `xsl:otherwise`. 1 has `xsl:when` true and ` has `xsl:otherwise` true!!!  
+`external_issue-2071-call-function-coverage.xsl` has 1. Child of `xsl:function`, follows `xsl:param`.   
+`issue-1917-choose-first.xsl` has 1. Child of `xsl:function`, follows `xsl:param`.   
+`issue-1917-variable-first.xsl` has 1. Child of `xsl:function`, follows `xsl:param`.   
+`xsl-param-02.xsl` has 2. Both child of `xsl:param`, follows literal element,   
 
 Need to understand more.
 
-### xsl:when
-12.9 - not traced - Rule is Use Descendant Data
-13.0 - traced  whether it is executed or not
-
-### xsl:otherwise
-12.9 - not traced - Rule is Use Descendant Data
-13.0 - same as 12.9
-
-## xsl:context-item - no change
-## xsl:copy - no change
-## xsl:copy-of - no change
 ## xsl:fork
 No longer traced on the node, but traced on a descendant.
 
 ## xsl:evaluate
-40/1/0 to 38/2/1. 
-`xsl:sequence` goes from hit to unknown (not traced in 13.0).
-'xsl:value-of` goes from hit to missed (not traced in 13.0). 
+40/1/0 to 38/2/1.    
+`xsl:sequence` goes from hit to unknown (not traced in 13.0).   
+'xsl:value-of` goes from hit to missed (not traced in 13.0).    
 
 ## xsl:fallback
-19/7/8 to 18/8/8
+19/7/8 to 18/8/8   
 'xsl:value-of` goes from hit to missed (not traced in 13.0). 
 
 ## xsl:fork
-9/0/0 to 8/1/0
-`xsl:fork` goes from hit to missed. Is traced on grandchild (child is untraced `xsl:sequence`).
-Rule change to Use Descendant Data.
+9/0/0 to 8/1/0   
+`xsl:fork` goes from hit to missed. Is traced on grandchild (child is untraced `xsl:sequence`).   
+Rule change to Use Descendant Data.   
 
 ## xsl:if
-9/2/2 to 10/2/1
-text() node goes from unknown to hit (is now traced) 
+9/2/2 to 10/2/1   
+text() node goes from unknown to hit (is now traced)    
 
 ## xsl:merge
-25/9/1 to 17/18/0
-`xsl:merge` no longer traced on the node, but traced on a descendant.
-This make nearly all the descendants go from hit to missed.
-Rule change needs some thought.
-`xsl:variable` goes from hit to missed (twice). No longer traced on the node, but traced on a descendant.
+25/9/1 to 17/18/0   
+`xsl:merge` no longer traced on the node, but traced on a descendant.   
+This make nearly all the descendants go from hit to missed.   
+Rule change needs some thought.   
+`xsl:variable` goes from hit to missed (twice). No longer traced on the node, but traced on a descendant.   
 
 ## xsl:next-match
-19/0/0 to 17/2/0
-`xsl:next-match` goes from hit to missed. No longer traced on the node, but traced on a descendant.
-`xsl:with-param` goes from hit to missed. Current Rule of Use Parent Status causes this because parent is not hit.
+19/0/0 to 17/2/0   
+`xsl:next-match` goes from hit to missed. No longer traced on the node, but traced on a descendant.   
+`xsl:with-param` goes from hit to missed. Current Rule of Use Parent Status causes this because parent is not hit.   
 
 ## xsl:param
-200/29/0 to 216/31/22
-I haven't counted but all due to text() nodes being traced.
+200/29/0 to 216/31/22   
+I haven't counted but all due to text() nodes being traced.   
 
 ## xsl:sequence
-`xsl:evaluate` not traced in 13.0. traced in 12.9. 
+`xsl:evaluate` not traced in 13.0. traced in 12.9.    
 
 ## xsl:value-of
-8/0/0 to 7/1/0
-`xsl:value-of` goes from hit to missed. Looks like traced on descendant. No attributes and sequence constructor.
-Others:
-`xsl:evaluate` traced on first child in 13.0. On node in 12.9. No attributes and sequence constructor.
-`xsl:fallback` not traced in 13.0. No attributes and sequence constructor.
+8/0/0 to 7/1/0   
+`xsl:value-of` goes from hit to missed. Looks like traced on descendant. No attributes and sequence constructor.   
+Others:   
+`xsl:evaluate` traced on first child in 13.0. On node in 12.9. No attributes and sequence constructor.   
+`xsl:fallback` not traced in 13.0. No attributes and sequence constructor.   
 
 Rule change to Use Descendant Data if no `@select' attribute and retain Use Trace Data otherwise.
 
 ## xsl:variable
-50/43/0 to 39/54/0
-Needs more looing at, but the one on line 33 is not traced at all in 13.0.
+50/43/0 to 39/54/0   
+Needs more looking at, but the one on line 33 is not traced at all in 13.0.   
 
 See xsl:merge
 
 ## xsl:with-param
-49/15/0 to 45/19/0
-`xsl:apply-imports` goes from hit to missed. No longer traced on the node, but traced on a descendant.
-Its `xsl:with-param` also goes from hit to missed.
-`xsl:next-match` goes from hit to missed. No longer traced on the node, but traced on a descendant.
-Its `xsl:with-param` also goes from hit to missed.
+49/15/0 to 45/19/0   
+`xsl:apply-imports` goes from hit to missed. No longer traced on the node, but traced on a descendant.   
+Its `xsl:with-param` also goes from hit to missed.   
+`xsl:next-match` goes from hit to missed. No longer traced on the node, but traced on a descendant.   
+Its `xsl:with-param` also goes from hit to missed.   
+
+
+# Changes Needed
+## xsl:apply-imports
+Add new test with `xsl:with-param`.
+Rule changes from  `Use Trace Data` to 
+- `Use Trace Data` if no children
+- `Use Descendant Data` if children
+
+## xsl:choose
+Want to understand more about when it is traced and when the trace is on a descendant.
+The rule change is likely to be `Use Descendant Data`.
+
+ 
