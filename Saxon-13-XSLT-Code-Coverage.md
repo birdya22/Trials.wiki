@@ -27,6 +27,13 @@ See issue.
 
 
 # Notes on changes from Saxon 12.9 to Saxon 13.0 in the standard `-T` XSpec trace output, using the XSpec coverage tests.
+## xsl:apply-imports
+`xsl-apply-imports-01.xsl` - traced on node with no children
+`xsl-with-param-01.xsl` - traced on child with child node
+`non-xsl-top-level-element-01.xsl` - traced on node with no children
+Need to add a test case in `xsl:apply-imports` with child nodes.
+Rule need to differentiate between children/no children.
+ 
 
 ## xsl:choose
 `xsl-choose-01.xsl` coverage goes from 23/20/18 hit/missed/unknown to 14/29/18 between 12.9 and 13.0. There are 9 `xsl:choose` elements in `xsl-choose-01.xsl`. They are all a child of a literal element.
@@ -87,6 +94,10 @@ Rule change needs some thought.
 `xsl:next-match` goes from hit to missed. No longer traced on the node, but traced on a descendant.
 `xsl:with-param` goes from hit to missed. Current Rule of Use Parent Status causes this because parent is not hit.
 
+## xsl:param
+200/29/0 to 216/31/22
+I haven't counted but all due to text() nodes being traced.
+
 ## xsl:sequence
 `xsl:evaluate` not traced in 13.0. traced in 12.9. 
 
@@ -100,5 +111,14 @@ Others:
 Rule change to Use Descendant Data if no `@select' attribute and retain Use Trace Data otherwise.
 
 ## xsl:variable
+50/43/0 to 39/54/0
+Needs more looing at, but the one on line 33 is not traced at all in 13.0.
+
 See xsl:merge
 
+## xsl:with-param
+49/15/0 to 45/19/0
+`xsl:apply-imports` goes from hit to missed. No longer traced on the node, but traced on a descendant.
+Its `xsl:with-param` also goes from hit to missed.
+`xsl:next-match` goes from hit to missed. No longer traced on the node, but traced on a descendant.
+Its `xsl:with-param` also goes from hit to missed.
