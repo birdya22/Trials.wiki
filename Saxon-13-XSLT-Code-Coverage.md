@@ -4,6 +4,14 @@
 ### Update coverage for xsl:on-empty, xsl:non-empty with Saxon 12.7
 Update XSpec coverage status handling of xsl:on-empty and xsl:on-non-empty and the writeup in xslt-code-coverage-by-element.md?
 
+Saxon 12.9 does not trace the `xsl:on-empty` or `xsl:on-non-empty` elements.
+Descendants are traced and expressions in a `@select` attribute may also be traced.
+Change rule to be 'Use Trace Data if select attribute. Otherwise, Use Descendant Data.'
+Updates for  `xslt-code-coverage-by-element.md`, `coverage-compute-status.xsl` and `xsl-on-non-empty-01.xsl`.
+`xsl-on-empty-01.xsl` comments don't need updating (they were wrong before this change, but are correct with this change).
+There are updated 'expected' files in the zip. 
+
+
 
 ## 2130 https://github.com/xspec/xspec/issues/2130
 ### Update or remove comments in coverage test XSLT files as needed to reflect Saxon 12.7
