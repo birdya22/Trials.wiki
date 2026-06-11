@@ -26,12 +26,39 @@ There are updated 'expected' files in the zip.
 ### Code coverage reporting for accumulators with Saxon 12.7
 
 From https://github.com/xspec/xspec/issues/2112: Update XSpec to take advantage of new xsl:accumulator-rule tracing in Saxon 12.6/12.7. (Caveat: After we make that update, coverage reports generated with Saxon 12.4 will have xsl:accumulator-rule elements and descendant nodes changed from 'unknown' to 'miss'.)
-Change goes from 8/0/0 to 11/7/0 where the 7 missed are all `xsl:accumulator`s that are not used. 
+
+Saxon 12.9 traces the `xsl:accumulator-rule` elements, but doesn't trace the `xsl:accumulator` elements.
+For `xsl:accumulator` change rule to be 'Use Descendant Data.'
+For `xsl:accumulator-rule` change rule to be Use Trace Data.
+The change makes the coverage go from hit/missed/unknown 8/0/0 to 11/7/0 where the 7 missed are all `xsl:accumulator` constructs that are not used. 
+
+Updates are included for `xslt-code-coverage-by-element.md`, `coverage-compute-status.xsl` and `xsl-accumulator-01.xsl`.
+There are updated 'expected' files in the zip. 
+
+**NOTE:** The `xslt-code-coverage-by-element.md`, `coverage-compute-status.xsl` files include the changes for #2131 so #2131 must be done first.
+
+
 
 
 ## 2124 https://github.com/xspec/xspec/issues/2124
 ### Un-traced xsl:variable State Depends on State of First Non xsl:variable Following Sibling
 See issue.
+
+I've had another look at this for Saxon 12.9 and there are some changes. 
+Also, I would like this to just be about code coverage using the standard optimization settings, and come back to optimization changes another time (even though there was quite a lot of effort involved).
+
+The difference in coverage is as follows: 
+external_xsl-package-01 - lines 119-129, 3 elements are no longer traced, all with `@select` and used.
+xsl-evaluate-01 - line 36, 1 element with `@select` no longer traced although it is used.
+xsl-variable-01 lines 41, 42, 44, 46/49, 51/53, 55, 57 go from hit to missed, 7 elements are no longer traced. 5 are unused and 2 are used, 1 with `@select' and 1 with no `@select` and no sequence constructor.
+xsl-with-param-01 - line 44, 1 element with `@select` no longer traced although it is used.
+
+xsl-for-each-group-01, xsl-map-01, xsl-perform-sort-01 and xsl-sort-01 are not affected now.
+
+
+
+
+
 
 
 # Notes on changes from Saxon 12.9 to Saxon 13.0 in the standard `-T` XSpec trace output, using the XSpec coverage tests.
