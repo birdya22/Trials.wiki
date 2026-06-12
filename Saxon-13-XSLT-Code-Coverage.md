@@ -62,6 +62,16 @@ xsl-for-each-group-01, xsl-map-01, xsl-perform-sort-01 and xsl-sort-01 are not a
 
 
 # Notes on changes from Saxon 12.9 to Saxon 13.0 in the standard `-T` XSpec trace output, using the XSpec coverage tests.
+## text() nodes
+`text-node-01.xsl` coverage goes from 34/0/0 hit/missed/unknown to 28/6/0.
+The missed elements are:
+- `xsl:text` with TVT containing variable (line 34)
+- `xsl:sequence` with TVT containing variable (line 37)
+- `xsl:value-of` with TVT containing variable (line 40)
+In 13.0 the column numbers of the trace are all '2', but they were sensible in 12.9.
+
+Possibly fix by amending `getLocation` in `XSLTCoverageTraceListener`.
+
 ## xsl:apply-imports
 `xsl-apply-imports-01.xsl` - traced on node with no children   
 `xsl-with-param-01.xsl` - traced on child with child node   
@@ -128,7 +138,8 @@ I haven't counted but all due to text() nodes being traced.
 ## xsl:value-of
 8/0/0 to 7/1/0   
 `xsl:value-of` goes from hit to missed. Looks like traced on descendant. No attributes and sequence constructor.   
-Others:   
+Others: 
+`text-node-01.xsl` traced on the node.  
 `xsl:evaluate` traced on first child in 13.0. On node in 12.9. No attributes and sequence constructor.   
 `xsl:fallback` not traced in 13.0. No attributes and sequence constructor.   
 
