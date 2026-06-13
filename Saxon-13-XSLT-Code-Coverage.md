@@ -16,6 +16,16 @@ There are updated 'expected' files in the zip.
 ## 2130 https://github.com/xspec/xspec/issues/2130
 ### Update or remove comments in coverage test XSLT files as needed to reflect Saxon 12.7
 
+Generally added comments in the following:
+`coverage_by-child-nodes.xsl` - also removed some whitespace
+`coverage-statistics.xsl`
+`external_xsl-package-01.xsl` done as part of ???
+`external_xsl-override-01.xsl`
+`external_xsl-global-context-item-01.xsl`
+`external_xsl-accept-01.xsl`
+`xsl-analyze-string-01.xsl`
+
+I didn't look at the 'issue' files.
 
 ## 2129 https://github.com/xspec/xspec/issues/2124
 
@@ -44,19 +54,26 @@ There are updated 'expected' files in the zip.
 ### Un-traced xsl:variable State Depends on State of First Non xsl:variable Following Sibling
 See issue.
 
+
 I've had another look at this for Saxon 12.9 and there are some changes. 
 Also, I would like this to just be about code coverage using the standard optimization settings, and come back to optimization changes another time (even though there was quite a lot of effort involved).
 
-The difference in coverage is as follows: 
-external_xsl-package-01 - lines 119-129, 3 elements are no longer traced, all with `@select` and used.
-xsl-evaluate-01 - line 36, 1 element with `@select` no longer traced although it is used.
-xsl-variable-01 lines 41, 42, 44, 46/49, 51/53, 55, 57 go from hit to missed, 7 elements are no longer traced. 5 are unused and 2 are used, 1 with `@select' and 1 with no `@select` and no sequence constructor.
-xsl-with-param-01 - line 44, 1 element with `@select` no longer traced although it is used.
+Removing the template that matches `xsl:variable` in `coverage-compute-status.xsl` produces the following changes:
+- external_xsl-package-01 - lines 119-129, 3 elements are no longer traced, all with `@select` and used.   
+- xsl-evaluate-01 - line 36, 1 element with `@select` no longer traced although it is used.   
+- xsl-variable-01 lines 41, 42, 44, 46/49, 51/53, 55, 57 go from hit to missed, 7 elements are no longer traced. 5 are unused and 2 are used, 1 with `@select' and 1 with no `@select` and no sequence constructor.   
+- xsl-with-param-01 - line 44, 1 element with `@select` no longer traced although it is used.   
 
 xsl-for-each-group-01, xsl-map-01, xsl-perform-sort-01 and xsl-sort-01 are not affected now.
 
+I've updated the comments on the stylesheets.
+Where the `xsl:variable` is not traced but actually used I have added ' - actually used' to the comment for some clarity.
+In `xsl:variable-01.xsl` I made 1 very small change on line 51: 'variableLocalasUnused01' now has a capital 'As'.
+I have deleted the `xsl:choose` element starting on line 59 as the comments suggest this was about testing of following siblings, and the code in `coverage-compute-status.xsl` that dealt with that has been deleted.  
 
 
+Updates are included for xslt-code-coverage-by-element.md, coverage-compute-status.xsl, external_xsl-package-01.xsl, xsl-evaluate-01.xsl, xsl-variable-01.xsl and xsl-with-param-01.xsl.
+There are updated 'expected' files in the zip.
 
 
 
