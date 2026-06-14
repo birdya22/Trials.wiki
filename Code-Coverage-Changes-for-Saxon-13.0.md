@@ -31,3 +31,11 @@ Rule changes from  `Use Trace Data` to
 - `Use Trace Data` if no children
 - `Use Descendant Data` if children
 
+## xsl:value-of
+- 12.9
+  - Trace yes
+  - Rule `Use Trace Data`
+- 13.0 
+  - Trace: Yes (on descendant if sequence constructor)
+  - Rule: Use Descendant Data if sequence constructor else Use Trace Data
+
