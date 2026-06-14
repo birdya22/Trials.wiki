@@ -1,4 +1,4 @@
-# Existing XSpec Issues
+# NO LONGER USED
 
 ## 2131 https://github.com/xspec/xspec/issues/2131
 ### Update coverage for xsl:on-empty, xsl:non-empty with Saxon 12.7
