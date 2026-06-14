@@ -52,6 +52,7 @@ This section lists the differences by element.
 
 ## xsl:value-of
 The `xsl:value-of` with a @select and no sequence constructor in `xsl-value-of-01` is traced on the node.
+The `xsl:value-of` with no @select and a `xsl:fallback` child is traced on the node. Question - is this just for `xsl:fallback`?
 | Test | Line |  Difference | Structure |
 | ---- | ---- | ----------- | --------- |
 | text-node-01.xsl | 40 | h to m | TVT with variable |
