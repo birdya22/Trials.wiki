@@ -8,5 +8,6 @@
 - [Saxon 13](Saxon-13)
 - [Code Coverage Changes for Saxon 12.9](Code-Coverage-Changes-for-Saxon-12.9)
 - [Code Coverage Differences](Code-Coverage-Differences)
+- [Summary of Code Coverage Differences](Summary-of-Code-Coverage-Differences)
 - [Code Coverage Changes for Saxon 13.0](Code-Coverage-Changes-for-Saxon-13.0)
 - [Saxon 13 XSLT Code Coverage](Saxon-13-XSLT-Code-Coverage)
