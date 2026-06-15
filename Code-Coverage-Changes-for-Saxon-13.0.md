@@ -1,12 +1,11 @@
 # Code Coverage Changes for Saxon 13.0
 
-Given that tracing is different between Saxon 12.9 and 13.0 there needs to be separate rules for some elements based on the Saxon version. This will allow more elements to be hit for 12.9 and 13.0, otherwise one of 12.9 or 13.0 will not have as many hits as it could do.
+Given that Saxon tracing is different between Saxon 12.9 and 13.0, the rules need to support both versions. We don't want coverage with Saxon 13.0 to be good but coverage with Saxon 12.9 get worse because of rule changes.
 
-There is also the case with Saxon 13.0 that trace can be on the element or a descendant and sometimes the reason isn't clear. e.g.
-- xsl:value-of with no attributes and a `xsl:fallback` child is traced on the element, but most other children put the trace on a descendant  
-- xsl:choose also seems to be an example, but needs more investigation
+I was thinking about separate rules for some elements based on the Saxon version. This would allow more elements to be hit for 12.9 and 13.0, otherwise one of 12.9 or 13.0 will not have as many hits as it could do.
+But I prefer some new template rules that handle the differences between 12.9 and 13.0 and also within 13.0 itself i.e. where the trace can be on the element or a descendant
+My preference is to check for trace on the element first, and if not try descendants.
 
-An option would be to see if there is trace on the element first, and if not try descendants (need to check what elements this is suitable for, but would mean that the same rule could be used for 12.9 and 13.0)
 
 
 
