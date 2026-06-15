@@ -27,14 +27,14 @@ Possibly fix by amending `getLocation` in `XSLTCoverageTraceListener`.
 
 # xsl:evaluate
 39/2/0 to 36/5/1.    
-- 'xsl:value-of` line 29 goes from hit to missed (not traced in 13.0, was text in 12.9).  Sequence constructor and no attributes.     
+- 'xsl:value-of` line 29 goes from hit to missed (traced on descendant in 13.0, was text in 12.9).  Sequence constructor and no attributes.     
 - `xsl:variable` line 37 goes from hit to missed (not traced in 13.0, was LetExpression in 12.9).  Sequence constructor with @name.    
 - `xsl:sequence` line 42 goes from hit to unknown (not traced in 13.0, was Literal in 12.9). @select and no sequence constructor.     
 - `xsl:variable` line 52 goes from hit to missed (not traced in 13.0, was LetExpression in 12.9).  Sequence constructor with @name.    
 
 ## xsl:fallback
 19/7/8 to 18/8/8   
-- 'xsl:value-of` goes from hit to missed (not traced in 13.0, was text in 12.9). Sequence constructor and no attributes. 
+- 'xsl:value-of` goes from hit to missed (traced on descendant in 13.0, was text in 12.9). Sequence constructor and no attributes. 
 
 ## xsl:for-each-group
 9/0/1 to 8/1/1
@@ -87,7 +87,7 @@ This make nearly all the descendants go from hit to missed.
  
 ## xsl:value-of
 8/0/0 to 7/1/0   
-- `xsl:value-of` on line 14 goes from hit to missed (not traced in 13.0, was textin 12.9). No attributes and sequence constructor.   
+- `xsl:value-of` on line 14 goes from hit to missed (traced on descendant in 13.0, was text in 12.9). No attributes and sequence constructor.   
 
 ## xsl:variable
 42/24/0 to 39/27/0   
