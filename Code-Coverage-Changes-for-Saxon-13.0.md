@@ -23,9 +23,20 @@ The suggested changes are:
 - `xsl:merge-action` and `xsl:merge-source` to `Use Parent Status` rather than `Use Parent Data` because `xsl:merge` is traced on a descendant.
 - a change to `XSLTCoverageTraceListener` to add a couple of classes to the `getLocation` method to provide sensible column values, rather than '2' (deals with coverage changes in `text-node-01`).
  
-A couple of test changes:
+A couple of test changes (more than just comments):
 - `xsl-apply-imports-01` - add a test where it has a sequence constructor.
 - `xsl-param-02` - change `test="1"` and `test="0"` to `test="1 eq 1"` and `test="1 eq 2"` to get better tracing of the `xsl:if` statements (I need to look at the current situation in more detail).
+
+## Consequences of Suggested Changes
+I have tried the changes above and a summary of code coverage is in the attached HTML file (with a .txt on the end).
+There is a description of the 4 test sets at the top and each set is compared to the first one (the baseline).
+There is no affect on the code coverage when using Saxon 12.9 after the changes. 
+The differences in the 3rd set, Saxon 13.0 with the changes, are:
+- xsl-evaluate-01 - `xsl:sequence` is not traced
+- xsl-if-01 - a text node is now traced
+- xsl-map-01 - 2 xsl:variable elements go from hit to missed where their contents are unknown
+- xsl-param-01 - lots of text nodes are now traced, but 2 xsl:if elements are not traced (see suggested test change above) 
+- xsl-variable-01 - xsl:variable goes from hit to missed. It has no sequence constructor and isn't traced. 
 
 
 ## Changes to xslt-code-coverage-by-element.md
