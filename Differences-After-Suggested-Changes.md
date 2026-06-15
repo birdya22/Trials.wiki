@@ -1,34 +1,22 @@
 # Differences After Suggested Changes
 
-## external_xsl-package-01 (0/-3/+3)
-`xsl:variable` goes from missed to unknown (3 times)
-
-## analyze-string-01 (0/-1/+1)
-`xsl:value-of` goes from miss to unknown (1 time)
-
 ## xsl-evaluate-01 
-`xsl:variable` goes from missed to unknown (1 time)
 In 13.0 `xsl:sequence` is not traced.
 
 ## xsl-if-01
-
-## xsl-iterate-01
-`xsl:value-of` goes from miss to unknown (1 time)
+The text() node on line 18 is now traced.
 
 ## xsl-map-01
-
-## xsl-merge-01
-`xsl:value-of` goes from hit to unknown (1 time)
+`xsl:variable` goes from hit to missed (2 times)
+In both cases the contents are unknown.
 
 ## xsl-param-02
-
-## xsl-sort-01
-
-## xsl-try-01
+A lot of the text() nodes are now hit.
+`xsl:if` on lines 149 and 188 are now missed, rather than hit. This is related to how Saxon traces `true/false, on/off, yes/no, and 1/0` in the `@test` attribute.
+To clarify the test I would like to replace '1' and '0' by '1 eq 1' and '1 eq 2' which will be traced in both versions.
 
 ## xsl-variable-01
-`xsl:variable` goes from missed to unknown (8 times)
-In 13.0 1 `xsl:variable` goes from hit to missed.
+`xsl:variable` on line 33 goes from hit to missed (1 time). It is not traced and has no sequence constructor.
 
-xsl-with-param-01
+
 
