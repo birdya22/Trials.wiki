@@ -2,7 +2,7 @@
 
 This is a short summary of the differences in code coverage between Saxon 12.9 and 13.0.
 - text nodes are traced with a column number for the end of the text
-- some elements are traced on descendant nodes, not the node itself
+- some elements are always traced on descendant nodes, not the node itself
   - xsl:fork
   - xsl:merge
 - some elements are traced on the element itself, or on a descendant node
