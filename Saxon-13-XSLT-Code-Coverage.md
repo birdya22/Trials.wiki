@@ -12,6 +12,14 @@ Some trace in `XSLTCoverageTraceListener.java` showed the following classes are 
 
 These have all been added to the `XSLTCoverageTraceListener.java`.
 
+## coverage-compute-status.xsl
+The main difference in Saxon 13.0 is that it traces some elements on a descendant rather than the element itself. This change introduces a new template for the elements affected which does the following:
+- if there is a hit on the element return 'hit'
+- else if there is a 'hit' on a descendant element return 'hit'
+- otherwise return 'missed'
 
+## Updates to code coverage tests
+- `xsl-apply-imports-01` - added a test where `xsl:apply-imports` has a `xsl:with-param` child to over the case where it has a sequence constructor.
+- `xsl-param-02` - 
 
 
