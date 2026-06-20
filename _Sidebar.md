@@ -1,5 +1,8 @@
 ## Intro
 
+## General
+- [Excluding Specific XSpec Tests](Excluding-Specific-XSpec-Tests)
+
 ## BaseX
 - [BaseX Support Changes](My-Changes)
 - [BaseX Configuration](BaseX-Configuration)
