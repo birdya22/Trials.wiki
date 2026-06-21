@@ -5,7 +5,7 @@
 | --- | ---- | ----- | ----------- |
 | 1   | CLI  | XQUERY_PROCESSOR | Environment variable, only valid value is `basex`. Only relevant for CLI tests. |
 | 2   | CLI  | -processor | Command line option, only valid value is `basex`.  |
-| 3   | Ant  | xspec.xquery.processor | Property, only valid value is `basex`. |
+| 3   | Ant  | xspec.xquery.processor | Property, only values `basex` and `saxon` do anything. Unset value, or unknown value, defaults to 'saxon' |
 | 4   | XSpec | xquery-requires-saxon | `xspec-test` PI value used for those tests that will only run with Saxon |
 | 5   | Xspec | xquery-requires-basex | `xspec-test` PI value used for those tests that will only run with BaseX |
 
