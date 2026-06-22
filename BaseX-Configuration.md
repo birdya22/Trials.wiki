@@ -8,6 +8,7 @@
 | 3   | Ant  | xspec.xquery.processor | Property, only values `basex` and `saxon` do anything. Unset value, or unknown value, defaults to 'saxon' |
 | 4   | XSpec | xquery-requires-saxon | `xspec-test` PI value used for those tests that will only run with Saxon |
 | 5   | Xspec | xquery-requires-basex | `xspec-test` PI value used for those tests that will only run with BaseX |
+| 6   | CLI   | BASEX_CUSTOM_OPTIONS | Environment variable, allows command line options to be provided to BaseX |
 
 ## Commands
 ### Run XQuery test with BaseX using CLI and an environment variable
