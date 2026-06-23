@@ -10,6 +10,17 @@
 | 5   | Xspec | xquery-requires-basex | `xspec-test` PI value used for those tests that will only run with BaseX |
 | 6   | CLI   | BASEX_CUSTOM_OPTIONS | Environment variable, allows command line options to be provided to BaseX |
 
+## Configuration
+### CLI
+The order is:
+- `-processor` value takes precedence and can be 'saxon' or 'basex' in any case
+- `XQUERY_PROCESSOR` is used if `-processor` is not set and can be 'saxon' or 'basex' in any case
+- finally, the default, as per the current version, is Saxon
+
+### Ant
+The order is:
+- `XQUERY_PROCESSOR` has to be set and can be 'saxon' or 'basex' in any case
+
 ## Commands
 ### Run XQuery test with BaseX using CLI and an environment variable
 CLI (Windows)
