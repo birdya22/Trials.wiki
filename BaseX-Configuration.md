@@ -72,6 +72,7 @@ test\run-xspec-tests-ant.cmd -Dxspec.xquery.processor=basex
 Note: there is no current way of only running XQuery tests.
 ```
 SET ANT_OPTIONS="-Dxspec.xquery.processor=basex"
+SET XQUERY_PROCESSOR=basex
 test\run-bats.cmd
 ```
 
