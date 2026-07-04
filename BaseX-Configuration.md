@@ -5,11 +5,12 @@
 | --- | ---- | ----- | ----------- |
 | 1   | CLI  | XQUERY_PROCESSOR | Environment variable, valid values are `saxon` and `basex`. The values do not have to be in lower case e.g. `Saxon`, `BaseX`. Only relevant for CLI tests. |
 | 2   | CLI  | -processor | Command line option, valid values are `saxon` and `basex`. The values do not have to be in lower case e.g. `Saxon`, `BaseX`.  |
-| 3   | Ant  | xspec.xquery.processor | Property, only values `basex` and `saxon` do anything. The values do not have to be in lower case e.g. `Saxon`, `BaseX`. Unset value, or unknown value, defaults to 'saxon' |
-| 4   | XSpec | xquery-requires-saxon | `xspec-test` PI value used for those tests that will only run with Saxon |
-| 5   | XSpec | xquery-requires-basex | `xspec-test` PI value used for those tests that will only run with BaseX |
-| 6   | XSpec | XQUERY_WITH_SAXON | Bats test `ifdef` value used for those tests that will only run with Saxon |
-| 7   | CLI   | BASEX_CUSTOM_OPTIONS | Environment variable, allows command line options to be provided to BaseX |
+| 3   | XProc | processor | XProc option, valid values are `saxon` and `basex`. If not specified the `default-xquery-processor` configuration value is used, otherwise `saxon`. |
+| 4   | Ant  | xspec.xquery.processor | Property, only values `basex` and `saxon` do anything. The values do not have to be in lower case e.g. `Saxon`, `BaseX`. Unset value, or unknown value, defaults to 'saxon' |
+| 5   | XSpec | xquery-requires-saxon | `xspec-test` PI value used for those tests that will only run with Saxon |
+| 6   | XSpec | xquery-requires-basex | `xspec-test` PI value used for those tests that will only run with BaseX |
+| 7   | XSpec | XQUERY_WITH_SAXON | Bats test `ifdef` value used for those tests that will only run with Saxon |
+| 8   | CLI   | BASEX_CUSTOM_OPTIONS | Environment variable, allows command line options to be provided to BaseX |
 
 ## Configuration
 ### CLI
@@ -22,6 +23,18 @@ The precedence order is:
 The order is:
 - `xspec.xquery.processor` value which can be 'saxon' or 'basex' in any case
 - finally, the default, as per the current version, is Saxon
+
+### XML Calabash
+- `processor` value, which can be `saxon` or `basex` in any case
+- the value of the `default-xquery-processor` in the XML Calabash configuration file
+- the XML Calabash default of `saxon`
+
+## Functionality
+| Capability     | CLI | Ant | XML Calabash |
+| -------------- | --- | --- | ------------ |
+| `@measure-tme` | Yes | Tes | Yes          |
+| `stack-trace`  | Yes | Yes | Yes          |
+| BaseX options  | Yes | Yes | TBD          |
 
 
 ## Commands
