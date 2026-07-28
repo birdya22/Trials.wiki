@@ -96,8 +96,8 @@ The file contains 2 parts:
 ```xml
 <test-details>
   ...
-  <detail file-name="escape-for-regex" file-directory="../tutorial/">
-    <result>passed: 5 / pending: 0 / failed: 1 / total: 6</result>
+  <detail file-name="demo-03" file-directory="../tutorial/schematron/">
+    <result>passed: 10 / pending: 1 / failed: 0 / total: 11</result>
   </detail>
   ...
 </test-details>
@@ -106,15 +106,48 @@ The file contains 2 parts:
 ```xml
 <test>
   ...
-  <test name="Ant failures with fail set and Coverage (XSLT)"
-        env="ant" type="xslt" processor="saxon"
-        file-name="escape-for-regex" file-directory="../tutorial/" retval="1">
-    <option name="xspec.coverage.enabled" value="true" />
-    <option name="xspec.fail" value="true" />
-    <check type="interface" name="xspec.fail" value="failed" />
+  <test name="Ant with JUnit (Schematron XSLT)"
+        env="ant" type="schematron" processor="xslt"
+        file-name="demo-03" file-directory="../tutorial/schematron/" retval="0">
+    <option name="xspec.junit.enabled" value="true" />
   </test>
   ...
 </tests>
 ```
 
 There are some more detailed things that need documenting.
+
+## Outputs
+The following Windows test is produced:
+```
+<case name="Ant with JUnit (Schematron XSLT)">
+    rem Running schematron with xslt using ant
+    call :run ant ^
+    -buildfile=../build.xml ^
+    -lib "%SAXON_ANT_LIB%" ^
+    -Dxspec.junit.enabled=true ^
+    -Dxspec.xml=%CD%\../tutorial/schematron/demo-03.xspec
+
+    call :verify_retval 0
+    call :verify_line -18 x "     [xslt] passed: 10 / pending: 1 / failed: 0 / total: 11"
+    call :verify_exist "%TEST_DIR%\demo-03-result.html"
+    call :verify_exist "%TEST_DIR%\demo-03-junit.xml"
+</case>
+```
+And the following Linux/macOS test is produced:
+```
+@test "Ant with JUnit (Schematron XSLT)" {
+    # Running schematron with xslt using ant
+    myrun ant \
+    -buildfile=../build.xml \
+    -lib "${SAXON_ANT_LIB}" \
+    -Dxspec.junit.enabled=true \
+    -Dxspec.xml=${PWD}/../tutorial/schematron/demo-03.xspec
+
+    [ "$status" -eq 0 ] 
+    [ "${lines[${#lines[@]} - 18]}" = "     [xslt] passed: 10 / pending: 1 / failed: 0 / total: 11" ]
+    [ -f "$/demo-03-result.html" ]
+    [ -f "${test_dir}/demo-03-junit.xml" ]
+}
+
+```
