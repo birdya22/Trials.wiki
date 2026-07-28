@@ -23,7 +23,8 @@ This is an example of part of the Ant interface:
          <option name="xspec.force-focus"/>
          <option name="xspec.properties"/>
          <option name="xspec.dir"/>
-         <option name="xspec.html.report.theme" values="classic,blackwhite,whiteblack" default="blackwhite"/>
+         <option name="xspec.html.report.theme"
+                 values="classic,blackwhite,whiteblack" default="blackwhite"/>
          <option name="catalog"/>
          <option name="xspec.result.html"/>
          <option name="xspec.junit.enabled" values="true,false" default="false"/>
@@ -38,8 +39,8 @@ This is an example of part of the Ant interface:
 </interfaces>
 ```
 For most of the options a check, or verification, step is included for different values of the option. The checks are platform specific, and currently have a `@type` attribute defined (which is not currently used). This is an example for `xspec.junit.enabled` with checks for `true` and `false`.   
-The actual script is wrapped in a `<text>` element to give control of whitespace when generating the output.   
-Replacement values are defined by '_' at the start and end e.g. `_TEST_FILE_`.
+Each line of script is wrapped in a `<text>` element to give control of whitespace when generating the output.   
+Replacement values are defined by '_' at the start and end e.g. `_TEST_FILE_` gets replaced by the `@file-name` attribute in the `<test>` element.
  
 ```xml
 <option name="xspec.junit.enabled" values="true,false" default="false">
@@ -63,7 +64,7 @@ Replacement values are defined by '_' at the start and end e.g. `_TEST_FILE_`.
 ```
 
 There are some cases where the required verification check is not directly related to a single option e.g. checking the report theme CSS value in a coverage report, and these verification checks are defined in a separate part of the structure. 
-These checks can apply to multiple environments, as seen below.
+These checks can apply to multiple environments, as seen below in the `@env` attribute.
 ```xml
 <verifications>
   ...
@@ -92,7 +93,9 @@ The file contains 2 parts:
 - details of the XSpec test file e.g. results, specific option values
 - the tests
 
-### XSpec Test File Details 
+### XSpec Test File Details
+The main data here is the expected result for this test i.e. the `passed / pending/ failed / total` line.   
+Currently a single test file cannot have multiple results e.g. with, and without, `force-focus` set.
 ```xml
 <test-details>
   ...
@@ -109,6 +112,7 @@ The file contains 2 parts:
   <test name="Ant with JUnit (Schematron XSLT)"
         env="ant" type="schematron" processor="xslt"
         file-name="demo-03" file-directory="../tutorial/schematron/" retval="0">
+    <option name="test.type" value="schematron" />
     <option name="xspec.junit.enabled" value="true" />
   </test>
   ...
@@ -118,6 +122,7 @@ The file contains 2 parts:
 There are some more detailed things that need documenting.
 
 ## Outputs
+Note: when checking the content of lines output by the test, all values are negative i.e. lines from the end (it is easier to do this programaticaly compared to the line number from the beginning).   
 The following Windows test is produced:
 ```
 <case name="Ant with JUnit (Schematron XSLT)">
@@ -125,6 +130,7 @@ The following Windows test is produced:
     call :run ant ^
     -buildfile=../build.xml ^
     -lib "%SAXON_ANT_LIB%" ^
+    -Dtest.type=schematron ^
     -Dxspec.junit.enabled=true ^
     -Dxspec.xml=%CD%\../tutorial/schematron/demo-03.xspec
 
@@ -141,12 +147,13 @@ And the following Linux/macOS test is produced:
     myrun ant \
     -buildfile=../build.xml \
     -lib "${SAXON_ANT_LIB}" \
+    -Dtest.type=schematron \
     -Dxspec.junit.enabled=true \
     -Dxspec.xml=${PWD}/../tutorial/schematron/demo-03.xspec
 
     [ "$status" -eq 0 ] 
     [ "${lines[${#lines[@]} - 18]}" = "     [xslt] passed: 10 / pending: 1 / failed: 0 / total: 11" ]
-    [ -f "$/demo-03-result.html" ]
+    [ -f "${test_dir}/demo-03-result.html" ]
     [ -f "${test_dir}/demo-03-junit.xml" ]
 }
 
