@@ -1,6 +1,7 @@
 ## Intro
 
-## General
+## Testing
+- [Automating Creation of Bats Tests](Automating-Creation-of-Bats-Tests)
 - [Excluding Specific XSpec Tests](Excluding-Specific-XSpec-Tests)
 
 ## BaseX
