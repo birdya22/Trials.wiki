@@ -1,15 +1,19 @@
 # Automating Creation of Bats Tests
 XSpec has separate files for Windows and Linux/macOS Bats tests. Currently it means that people have to be able to create a test using both Windows and Linux/macOS scripting languages and have an environment in which to test both.   
-The number of steps to verify the output of the tests is not that great and in general are re-used multiple times. So I thought that it would be reasonably straight forward to be able to create the tests and the verification steps for both platforms from a XML definition of the interfaces, including the verification steps, and a XML definition of the tests themselves, and what they should verify.   
-The data for this is all based on 4 variables:
+The number of different steps verifying the output of the tests is not that great and in general are re-used multiple times. So I thought that it would be reasonably straight forward to be able to create the tests and the verification steps for both platforms from a XML definition of the interfaces, including the verification steps, and a XML definition of the tests themselves, and what they should verify.
+
+This would provide consistency for new tests and ensure that all relevant checks are done.   
+
+The logic for this is based on 4 variables:
 - environment/interface - how the tests are run - Ant, CLI, XML Calabash
 - test type - XSLT, XQuery, Schematron, XProc
 - processor - the application which is used to execute the tests - Saxon, BaseX, XQS, XML Calabash, XSLT (for Schematron, which means Saxon)
-- platform - whether the test is for Windows or Linux/macOS
+- platform - Windows or Linux/macOS
  
-## Interfaces
-This is generally static and will only change when an interface or option changes, or potentially changes are needed to the verification checks that are performed.   
-The way of defining options varies with each different environment so there is no commonality between the interfaces (although there is general commonality of options). Within an interface, common options for `test type/processer` are grouped together and individual options for `test type/processer` are separate. Allowed values and default values are defined.
+## Interfaces Data
+This is generally static and will only change when an interface or option changes, or changes are needed to the verification checks that are performed.   
+The way of defining options varies with each different environment so there is no commonality between the interfaces (although the options are generally common across the environments). Within an interface, common options for `test type/processer` are grouped together and individual options for `test type/processer` are separate.   
+Allowed values and default values are defined when they exist.
 
 This is an example of part of the Ant interface:
 ```xml
@@ -38,7 +42,8 @@ This is an example of part of the Ant interface:
    </interface>
 </interfaces>
 ```
-For most of the options a check, or verification, step is included for different values of the option. The checks are platform specific, and currently have a `@type` attribute defined (which is not currently used). This is an example for `xspec.junit.enabled` with checks for `true` and `false`.   
+For most of the options a check, or verification, step is included for different values of the option. The checks are platform specific (the  `@type` attribute is not currently used).   
+This is an example for `xspec.junit.enabled` with checks for `true` and `false`.   
 Each line of script is wrapped in a `<text>` element to give control of whitespace when generating the output.   
 Replacement values are defined by '_' at the start and end e.g. `_TEST_FILE_` gets replaced by the `@file-name` attribute in the `<test>` element.
  
@@ -64,7 +69,7 @@ Replacement values are defined by '_' at the start and end e.g. `_TEST_FILE_` ge
 ```
 
 There are some cases where the required verification check is not directly related to a single option e.g. checking the report theme CSS value in a coverage report, and these verification checks are defined in a separate part of the structure. 
-These checks can apply to multiple environments, as seen below in the `@env` attribute.
+These checks can apply to multiple environments, as seen below in the `@env` attribute and may have a 'generic' name, rather than an  environment specific name.
 ```xml
 <verifications>
   ...
@@ -96,6 +101,7 @@ The file contains 2 parts:
 ### XSpec Test File Details
 The main data here is the expected result for this test i.e. the `passed / pending/ failed / total` line.   
 Currently a single test file cannot have multiple results e.g. with, and without, `force-focus` set.
+The `@file-directory` value uses forward slashes and these are retained for Windows tests (Windows accepts them, and it makes it easier not to have to convert them to back slashes).
 ```xml
 <test-details>
   ...
@@ -122,7 +128,7 @@ Currently a single test file cannot have multiple results e.g. with, and without
 There are some more detailed things that need documenting.
 
 ## Outputs
-Note: when checking the content of lines output by the test, all values are negative i.e. lines from the end (it is easier to do this programaticaly compared to the line number from the beginning).   
+Note: checking the messages output by the test with`:verify_line` or `${lines}`, uses negative values i.e. lines from the end (it is easier to do this compared to working out the line number from the start).   
 The following Windows test is produced:
 ```
 <case name="Ant with JUnit (Schematron XSLT)">
