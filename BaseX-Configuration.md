@@ -5,7 +5,7 @@
 | --- | ---- | ----- | ----------- |
 | 1   | CLI  | XQUERY_PROCESSOR | Environment variable, valid values are `saxon` and `basex`. The values do not have to be in lower case e.g. `Saxon`, `BaseX`. Only relevant for CLI tests when test type is XQuery (ignored for other test types). |
 | 2   | CLI  | -processor | Command line option, valid values are `saxon` and `basex`. The values do not have to be in lower case e.g. `Saxon`, `BaseX`.  |
-| 3   | XProc | processor | XProc option, valid values are `saxon` and `basex`. If not specified the `default-xquery-processor` configuration value is used, otherwise `saxon`. |
+| 3   | XProc | processor | XProc option for XML Calabash only, valid values are `saxon` and `basex`. If not specified the `default-xquery-processor` configuration value is used, otherwise `saxon`. |
 | 4   | Ant  | xspec.xquery.processor | Property, valid values are `saxon` and `basex`. The values do not have to be in lower case e.g. `Saxon`, `BaseX`. Defaults to 'saxon' if not set |
 | 5   | XSpec | xquery-requires-saxon | `xspec-test` PI value used for those tests that will only run with Saxon |
 | 6   | XSpec | xquery-requires-basex | `xspec-test` PI value used for those tests that will only run with BaseX |
