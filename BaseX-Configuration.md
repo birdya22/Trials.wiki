@@ -7,10 +7,15 @@
 | 2   | CLI  | -processor | Command line option, valid values are `saxon` and `basex`. The values do not have to be in lower case e.g. `Saxon`, `BaseX`.  |
 | 3   | XProc | processor | XProc option for XML Calabash only, valid values are `saxon` and `basex`. If not specified the `default-xquery-processor` configuration value is used, otherwise `saxon`. |
 | 4   | Ant  | xspec.xquery.processor | Property, valid values are `saxon` and `basex`. The values do not have to be in lower case e.g. `Saxon`, `BaseX`. Defaults to 'saxon' if not set |
-| 5   | XSpec | xquery-requires-saxon | `xspec-test` PI value used for those tests that will only run with Saxon |
-| 6   | XSpec | xquery-requires-basex | `xspec-test` PI value used for those tests that will only run with BaseX |
-| 7   | XSpec | XQUERY_WITH_SAXON | Bats test `ifdef` value used for those tests that will only run with Saxon |
-| 8   | CLI   | BASEX_CUSTOM_OPTIONS | Environment variable, allows command line options to be provided to BaseX |
+| 5   | CLI   | BASEX_CUSTOM_OPTIONS | Environment variable, allows command line options to be provided to BaseX |
+| 6   | Ant   | basex.custom.options | Property, allows command line options to be provided to BaseX |
+
+
+| No. | TYPE | VALUE | DESCRIPTION |
+| --- | ---- | ----- | ----------- |
+| A   | XSpec | xquery-requires-saxon | `xspec-test` PI value used for those tests that will only run with Saxon |
+| B   | XSpec | xquery-requires-basex | `xspec-test` PI value used for those tests that will only run with BaseX |
+| C   | XSpec | XQUERY_WITH_SAXON | Bats test `ifdef` value used for those tests that will only run with Saxon |
 
 ## Configuration
 ### CLI
