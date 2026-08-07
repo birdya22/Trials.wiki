@@ -16,3 +16,6 @@
 - [Summary of Code Coverage Differences](Summary-of-Code-Coverage-Differences)
 - [Code Coverage Changes for Saxon 13.0](Code-Coverage-Changes-for-Saxon-13.0)
 - [Saxon 13 XSLT Code Coverage](Saxon-13-XSLT-Code-Coverage)
+
+## XSpec 4.1
+- [XSpec 4.1](XSpec-4.1)
