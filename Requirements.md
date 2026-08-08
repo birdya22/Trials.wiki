@@ -13,12 +13,12 @@ The allowed combinations are shown in the following table:
 
 | Test       | Processor          | Cmd Script | Ant | XML Calabash 3 | MorganaXProc-IIIee |
 | -----      | ----               | ---------- | --- | ---------------| ------------------ |
-| XSLT       | Saxon              | Yes        | Yes | Yes            |                    |
-| XQuery     | Saxon              | Yes        | Yes | Yes            |                    |
-| XQuery     | BaseX              | Yes        | Yes | Yes            |                    |
-| Schematron | SchXslt2           | Yes        | Yes | Yes            |                    |
-| Schematron | XQS                | Yes        | Yes | Yes            |                    |
-| XProc      | XML Calabash3      | Yes        | Yes | Yes            |                    |
+| XSLT       | Saxon              | Yes        | Yes | Yes            | No                 |
+| XQuery     | Saxon              | Yes        | Yes | Yes            | No                 |
+| XQuery     | BaseX              | Yes        | Yes | Yes            | No                 |
+| Schematron | SchXslt2           | Yes        | Yes | Yes            | No                 |
+| Schematron | XQS                | Yes        | Yes | Yes            | No                 |
+| XProc      | XML Calabash3      | Yes        | Yes | Yes            | No                 |
 | XProc      | MorganaXProc-IIIee | No         | No  | No             | Yes                |
 
 __**NOTES**__: Add new section on MorganaXProc-IIIee
