@@ -10,3 +10,6 @@ __**NOTES**__:
 ## Installation
 - [Requirements](Requirements)
 - [Installation on Windows](Installation-on-Windows)
+
+## Running Scenarios
+- [Running with Ant](Running-with-Ant)
