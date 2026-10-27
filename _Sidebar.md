@@ -7,6 +7,7 @@
 ## BaseX
 - [BaseX Support Changes](My-Changes)
 - [BaseX Configuration](BaseX-Configuration)
+- [BaseX Bats Changes](BaseX-Bats-Changes)
 
 ## Saxon 13
 - [Saxon 13](Saxon-13)
