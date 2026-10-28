@@ -8,6 +8,7 @@
 - [BaseX Support Changes](My-Changes)
 - [BaseX Configuration](BaseX-Configuration)
 - [BaseX Bats Changes](BaseX-Bats-Changes)
+- [XML Catalogs](XML-Catalogs)
 
 ## Saxon 13
 - [Saxon 13](Saxon-13)
