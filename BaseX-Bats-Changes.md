@@ -24,3 +24,18 @@ This lists the changes to Bats tests to support running XQuery tests with both S
 
 The changes are in the zip file. 
 I haven't tested the `xspec.bats` changes.
+
+
+## BaseX 13 Issue
+While looking at the BaseX 13 changelog I noticed the following [option](https://docs.basex.org/13/Options):
+> Added: TRUSTEXTERNAL: Default for the trust-external option of XQuery functions.
+
+I had a look at the QT4 spec for [fn:doc](https://qt4cg.org/specifications/xpath-functions-40/Overview.html#func-doc) which says:
+>  An option trust-external has been added, to indicate whether documents are allowed to contain references to external entities (including an external DTD). In the interests of security, the option is false by default: this represents a backwards incompatibility.
+
+This made me wonder whether the `catalog` tests which current fail due to Saxon issue 7127 would be affected by this in BaseX 13.
+I amended the test so it didn't need a catalog and ran it with BaseX 13 and got this error:
+> Stopped at local:scenario1#0 (L:/XSpec/Trials/RunXSpecTest/xspec/he-13.1/catalog-01_query-compiled.xq, 46/4):
+[FODC0016] Call is untrusted (check the function options): file:///K:/xSpec/4.1.2-BaseX/test/catalog/01/example.dtd; enable 'trust-external' or disable 'dtd'.
+
+Being able to set `BASEX_CUSTOM_OPTIONS=-O TRUSTEXTERNAL=true` does overcome this problem, so another reason for supporting `BASEX_CUSTOM_OPTIONS`.
