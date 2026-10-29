@@ -4,6 +4,9 @@
 - [Automating Creation of Bats Tests](Automating-Creation-of-Bats-Tests)
 - [Excluding Specific XSpec Tests](Excluding-Specific-XSpec-Tests)
 
+## QT4
+- [QT4 External Resources and Security](QT4-External-Resources-and-Security)
+
 ## BaseX
 - [BaseX Support Changes](My-Changes)
 - [BaseX Configuration](BaseX-Configuration)
