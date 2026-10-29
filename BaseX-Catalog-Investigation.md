@@ -38,13 +38,12 @@ The XML catalog is:
 </catalog>
 ```
 
-I ran the 3 options for `xxx` with Saxon 12.10/13.1 and BaseX 12.4/13 and the results are in the table below.
+I ran the 3 options for `xxx` with BaseX 12.4/13 and the results are in the table below.
 | Test             | `catalog-01:`                       | `catalog-a`                        | `catalog-a:` |
 | ----             | ----                                | ----                               | ----         |
-| Saxon 12.10      | Works                               | cannot find `catalog-a\helper.xqm` | Works        |
-| Saxon 13.1       | Works                               | unknown protocol: x-urn            | Works        |
 | BaseX 12.4       | Invalid URI: catalog-01:/helper.xqm | Works                              | Works        |
 | BaseX 13 preview | Invalid URI: catalog-01:/helper.xqm | Works                              | Works        |
 
 For BaseX I ran the tests twice, with and without `XML resolver jar 6.1.0` on the classpath. The results were the same.
 
+While doing this I found that Saxon fails when using `catalog-a/` and raised Saxonica issue [7309](https://saxonica.plan.io/issues/7309).
