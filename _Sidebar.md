@@ -9,6 +9,7 @@
 - [BaseX Configuration](BaseX-Configuration)
 - [BaseX Bats Changes](BaseX-Bats-Changes)
 - [XML Catalogs](XML-Catalogs)
+- [BaseX Catalog Investigation](BaseX-Catalog-Investigation)
 
 ## Saxon 13
 - [Saxon 13](Saxon-13)
